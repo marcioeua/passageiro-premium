@@ -32,12 +32,14 @@ const cards = [
     </label>
   </div>
 
+  <p class="hint">O ranking muda sozinho quando você altera os valores acima. Toque em um cartão para ver o cálculo.</p>
   <ol class="rank" data-out="rank"></ol>
   <p class="note">Valor anual = pontos do ano × valor do ponto + créditos − anuidade. Considera só os créditos mais simples de cada cartão e não inclui o bônus de boas-vindas. Regras de 2026, sujeitas a mudança.</p>
 </div>
 
 <script>
   type Card = { name: string; fee: number; dining: number; travel: number; other: number; credits: number; bonusPts: number };
+  const fmt = (n: number) => Math.round(n).toLocaleString('pt-BR');
   const usd = (n: number) => (n < 0 ? '−' : '') + 'US$ ' + Math.abs(Math.round(n)).toLocaleString('pt-BR');
 
   document.querySelectorAll<HTMLElement>('[data-us-calc]').forEach((root) => {
@@ -46,27 +48,62 @@ const cards = [
     const val = (k: string) => Number(input(k).value) || 0;
     const list = root.querySelector('[data-out="rank"]')!;
 
+    // Cartões abertos continuam abertos quando o ranking é recalculado
+    const open = new Set<string>();
+
     function update() {
       const cpp = val('cpp') / 100;
       const useCredits = input('credits').checked;
       const results = cards
         .map((c) => {
-          const pts = 12 * (val('dining') * c.dining + val('travel') * c.travel + val('other') * c.other) + c.bonusPts;
-          const value = pts * cpp + (useCredits ? c.credits : 0) - c.fee;
-          return { ...c, pts, value };
+          const parts = [
+            { label: 'Restaurantes', usd: val('dining'), mult: c.dining },
+            { label: 'Passagens e hotéis', usd: val('travel'), mult: c.travel },
+            { label: 'Outros gastos', usd: val('other'), mult: c.other },
+          ].map((x) => ({ ...x, pts: 12 * x.usd * x.mult }));
+          const pts = parts.reduce((sum, x) => sum + x.pts, 0) + c.bonusPts;
+          const credits = useCredits ? c.credits : 0;
+          const value = pts * cpp + credits - c.fee;
+          return { ...c, parts, pts, credits, value };
         })
         .sort((a, b) => b.value - a.value);
 
       list.innerHTML = results
-        .map(
-          (r, i) => `<li class="${i === 0 ? 'best' : ''}">
-            <span class="name">${r.name}</span>
-            <span class="pts">${Math.round(r.pts).toLocaleString('pt-BR')} pontos/ano · anuidade US$ ${r.fee}</span>
-            <strong class="${r.value < 0 ? 'neg' : ''}">${usd(r.value)}</strong>
-          </li>`
-        )
+        .map((r, i) => {
+          const rows = r.parts
+            .map((x) => `<li><span>${x.label}: US$ ${x.usd.toLocaleString('pt-BR')}/mês × ${x.mult}x × 12</span><b>${fmt(x.pts)} pts</b></li>`)
+            .join('');
+          const bonus = r.bonusPts ? `<li><span>Milhas de aniversário</span><b>${fmt(r.bonusPts)} pts</b></li>` : '';
+          return `<li class="${i === 0 ? 'best' : ''} ${open.has(r.name) ? 'open' : ''}" data-card="${r.name}">
+            <button type="button" class="row" aria-expanded="${open.has(r.name)}">
+              <span class="pos">${i + 1}º</span>
+              <span class="name">${r.name}</span>
+              <span class="pts">${fmt(r.pts)} pontos/ano · anuidade US$ ${r.fee}</span>
+              <strong class="${r.value < 0 ? 'neg' : ''}">${usd(r.value)}</strong>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="detail">
+              <ul>${rows}${bonus}</ul>
+              <ul class="sum">
+                <li><span>${fmt(r.pts)} pontos × US$ ${cpp.toLocaleString('pt-BR', { maximumFractionDigits: 4 })} cada</span><b>${usd(r.pts * cpp)}</b></li>
+                <li><span>Créditos anuais ${useCredits ? '' : '(não considerados)'}</span><b>+ ${usd(r.credits)}</b></li>
+                <li><span>Anuidade</span><b>− ${usd(r.fee)}</b></li>
+                <li class="total"><span>Valor anual</span><b>${usd(r.value)}</b></li>
+              </ul>
+            </div>
+          </li>`;
+        })
         .join('');
     }
+
+    list.addEventListener('click', (e) => {
+      const item = (e.target as HTMLElement).closest<HTMLElement>('[data-card]');
+      if (!item) return;
+      const name = item.dataset.card!;
+      open.has(name) ? open.delete(name) : open.add(name);
+      item.classList.toggle('open');
+      item.querySelector('.row')!.setAttribute('aria-expanded', String(open.has(name)));
+    });
 
     root.addEventListener('input', update);
     update();
@@ -90,17 +127,30 @@ const cards = [
     background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
   }
   input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--c-accent); }
-  .rank { list-style: none; counter-reset: r; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
-  .rank :global(li) {
-    counter-increment: r; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px;
-    background: rgba(255,255,255,.08); border-radius: 10px; padding: 12px 14px; margin: 0;
+  .hint { font-size: .85rem; color: #cbd5e0; margin: 18px 0 0; }
+  .rank { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+  .rank :global(> li) { background: rgba(255,255,255,.08); border-radius: 10px; margin: 0; overflow: hidden; }
+  .rank :global(> li.best) { background: rgba(224,178,91,.18); box-shadow: inset 0 0 0 2px var(--c-accent); }
+  .rank :global(.row) {
+    all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
+    display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 4px 12px; padding: 12px 14px;
   }
-  .rank :global(li)::before { content: counter(r) 'º'; grid-row: span 2; font: 700 1.1rem var(--font-head); color: #a0aec0; }
-  .rank :global(li.best) { background: rgba(224,178,91,.18); box-shadow: inset 0 0 0 2px var(--c-accent); }
-  .rank :global(li.best)::before { color: var(--c-accent); }
+  .rank :global(.row:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: -2px; border-radius: 10px; }
+  .rank :global(.pos) { grid-row: span 2; font: 700 1.1rem var(--font-head); color: #a0aec0; }
+  .rank :global(.best .pos) { color: var(--c-accent); }
   .rank :global(.name) { font-weight: 600; color: #fff; }
   .rank :global(.pts) { grid-column: 2; font-size: .78rem; color: #a0aec0; }
-  .rank :global(strong) { grid-row: 1 / span 2; grid-column: 3; font: 700 1.1rem var(--font-head); color: var(--c-accent); }
-  .rank :global(strong.neg) { color: #fc8181; }
+  .rank :global(.row strong) { grid-row: 1 / span 2; grid-column: 3; font: 700 1.1rem var(--font-head); color: var(--c-accent); }
+  .rank :global(.row strong.neg) { color: #fc8181; }
+  .rank :global(.chev) { grid-row: 1 / span 2; grid-column: 4; color: #a0aec0; transition: transform .2s; }
+  .rank :global(.open .chev) { transform: rotate(180deg); }
+  .rank :global(.detail) { display: none; padding: 0 14px 14px; font-size: .82rem; }
+  .rank :global(.open .detail) { display: block; }
+  .rank :global(.detail ul) { list-style: none; padding: 0; margin: 0; }
+  .rank :global(.detail li) { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.08); margin: 0; }
+  .rank :global(.detail b) { color: #fff; white-space: nowrap; }
+  .rank :global(.detail .sum) { margin-top: 8px; }
+  .rank :global(.detail .total) { font-weight: 700; color: #fff; }
+  .rank :global(.detail .total b) { color: var(--c-accent); }
   .note { font-size: .78rem; color: #a0aec0; margin: 16px 0 0; }
 </style>
