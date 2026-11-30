@@ -1,0 +1,133 @@
+---
+// Calculadora da tabela fixa LATAM Pass (voos em parceiras, por trecho, saindo do Brasil).
+// Valores antes e depois do reajuste de 23/11/2026, conforme divulgado pela imprensa especializada.
+// Só entram as combinações de região e cabine com valores confirmados.
+const table: Record<string, { label: string; cabins: Record<string, [number, number]> }> = {
+  'america-central': { label: 'América Central', cabins: { economica: [42000, 50400] } },
+  'america-norte': {
+    label: 'América do Norte',
+    cabins: { economica: [57000, 68400], premium: [75600, 90720], executiva: [135000, 162000], primeira: [216000, 259200] },
+  },
+  africa: { label: 'África', cabins: { economica: [62000, 74400] } },
+  europa: { label: 'Europa', cabins: { economica: [80700, 96840], executiva: [201600, 241920] } },
+  oceania: { label: 'Oceania', cabins: { economica: [95000, 114000] } },
+  'oriente-medio': { label: 'Oriente Médio', cabins: { economica: [121500, 145800], executiva: [292000, 350400] } },
+  'asia-oriental': { label: 'Ásia Oriental', cabins: { economica: [125500, 150600] } },
+};
+---
+<div class="calc" data-latam-calc data-table={JSON.stringify(table)}>
+  <span class="badge">Ferramenta exclusiva</span>
+  <h3>Vale a pena emitir pela tabela fixa?</h3>
+
+  <div class="grid">
+    <label>Destino (saindo do Brasil)
+      <select data-in="region">
+        {Object.entries(table).map(([key, r]) => (
+          <option value={key} selected={key === 'america-norte'}>{r.label}</option>
+        ))}
+      </select>
+    </label>
+    <label>Cabine
+      <select data-in="cabin"></select>
+    </label>
+    <label>Preço da passagem em dinheiro (R$)
+      <input type="number" min="0" step="100" value="6000" data-in="cash" />
+    </label>
+    <label>Taxas da emissão com milhas (R$)
+      <input type="number" min="0" step="50" value="500" data-in="fees" />
+    </label>
+    <label>Quanto você paga por 1.000 milhas (R$)
+      <input type="number" min="0" step="1" value="30" data-in="cpm" />
+    </label>
+    <label class="check">
+      <input type="checkbox" data-in="roundtrip" /> Ida e volta (2 trechos)
+    </label>
+  </div>
+
+  <div class="result">
+    <div><strong data-out="miles">0</strong><span data-out="milesLabel">milhas</span></div>
+    <div><strong data-out="cost">R$ 0</strong><span>custo com milhas + taxas</span></div>
+    <div><strong data-out="saving">R$ 0</strong><span data-out="savingLabel">de economia</span></div>
+  </div>
+  <p class="verdict" data-out="verdict"></p>
+  <p class="note">Valores por trecho em voos de parceiras, saindo do Brasil. A tabela só mostra as cabines com valores confirmados para cada região. Confira sempre o valor na hora da emissão.</p>
+</div>
+
+<script>
+  type Table = Record<string, { label: string; cabins: Record<string, [number, number]> }>;
+  const cabinNames: Record<string, string> = {
+    economica: 'Econômica', premium: 'Premium Economy', executiva: 'Executiva', primeira: 'Primeira Classe',
+  };
+  const brl = (n: number) => (n < 0 ? '−' : '') + 'R$ ' + Math.abs(Math.round(n)).toLocaleString('pt-BR');
+  const fmt = (n: number) => Math.round(n).toLocaleString('pt-BR');
+
+  document.querySelectorAll<HTMLElement>('[data-latam-calc]').forEach((root) => {
+    const table: Table = JSON.parse(root.dataset.table!);
+    const el = <T extends HTMLElement>(k: string) => root.querySelector<T>(`[data-in="${k}"]`)!;
+    const num = (k: string) => Number(el<HTMLInputElement>(k).value) || 0;
+    const out = (k: string, v: string) => (root.querySelector(`[data-out="${k}"]`)!.textContent = v);
+    const region = el<HTMLSelectElement>('region');
+    const cabin = el<HTMLSelectElement>('cabin');
+
+    // Cabine que o leitor escolheu por último, mantida ao passar por regiões que não a têm
+    let wanted = 'economica';
+
+    function fillCabins() {
+      const cabins = Object.keys(table[region.value].cabins);
+      cabin.innerHTML = cabins.map((c) => `<option value="${c}">${cabinNames[c]}</option>`).join('');
+      cabin.value = cabins.includes(wanted) ? wanted : cabins[0];
+    }
+
+    function update() {
+      const legs = el<HTMLInputElement>('roundtrip').checked ? 2 : 1;
+      const [before, after] = table[region.value].cabins[cabin.value];
+      const miles = after * legs;
+      const cost = (miles / 1000) * num('cpm') + num('fees');
+      const saving = num('cash') - cost;
+      const milheiro = miles ? ((num('cash') - num('fees')) / miles) * 1000 : 0;
+
+      out('miles', fmt(miles));
+      out('milesLabel', `milhas (antes de 23/11: ${fmt(before * legs)})`);
+      out('cost', brl(cost));
+      out('saving', brl(Math.abs(saving)));
+      out('savingLabel', saving >= 0 ? 'de economia' : 'a mais que em dinheiro');
+      out(
+        'verdict',
+        saving >= 0
+          ? `Vale a pena: cada 1.000 milhas rendem ${brl(milheiro)} nesta emissão, acima dos ${brl(num('cpm'))} que você paga.`
+          : `Melhor pagar em dinheiro: nesta emissão, 1.000 milhas rendem só ${brl(milheiro)}, abaixo dos ${brl(num('cpm'))} que você paga.`
+      );
+    }
+
+    region.addEventListener('change', () => { fillCabins(); update(); });
+    cabin.addEventListener('change', () => (wanted = cabin.value));
+    root.addEventListener('input', update);
+    fillCabins();
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    margin: 2.2em 0; padding: 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); color: #e2e8f0;
+  }
+  .calc h3 { color: #fff; margin: .5em 0 1em; font-size: 1.25rem; }
+  .calc .badge { background: var(--c-accent); color: var(--c-primary); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .calc { padding: 22px 18px; } }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 500; }
+  label.check { flex-direction: row; align-items: center; gap: 10px; align-self: end; padding-bottom: .5em; }
+  input, select {
+    width: 100%; padding: .65em .8em; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
+  }
+  input[type='checkbox'] { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--c-accent); }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+  .result div { background: rgba(255,255,255,.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .result strong { display: block; font: 700 1.4rem var(--font-head); color: var(--c-accent); }
+  .result span { font-size: .8rem; }
+  .verdict { margin: 16px 0 0; font-weight: 600; color: #fff; }
+  .note { font-size: .78rem; color: #a0aec0; margin: 10px 0 0; }
+</style>
