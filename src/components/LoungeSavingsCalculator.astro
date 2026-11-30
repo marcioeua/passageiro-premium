@@ -1,0 +1,88 @@
+---
+// Simulador de economia com salas VIP: acessos gratuitos do cartão vs. entradas pagas.
+---
+<div class="calc" data-lounge-calc>
+  <span class="badge">Ferramenta exclusiva</span>
+  <h3>Quanto você economiza com sala VIP por ano?</h3>
+
+  <div class="grid">
+    <label>Embarques por ano com sala disponível
+      <input type="number" min="0" step="1" value="8" data-in="trips" />
+    </label>
+    <label>Acompanhantes por embarque
+      <input type="number" min="0" step="1" value="1" data-in="guests" />
+    </label>
+    <label>Preço de uma entrada avulsa (R$)
+      <input type="number" min="0" step="10" value="200" data-in="price" />
+    </label>
+    <label>Acessos gratuitos do titular por ano
+      <input type="number" min="0" step="1" value="6" data-in="free" />
+    </label>
+    <label>Convidados gratuitos por ano
+      <input type="number" min="0" step="1" value="0" data-in="freeGuests" />
+    </label>
+    <label class="check">
+      <input type="checkbox" data-in="unlimited" /> Meu cartão tem acesso ilimitado para o titular
+    </label>
+  </div>
+
+  <div class="result">
+    <div><strong data-out="saved">R$ 0</strong><span>de economia no ano</span></div>
+    <div><strong data-out="covered">0</strong><span>entradas cobertas pelo cartão</span></div>
+    <div><strong data-out="paid">R$ 0</strong><span data-out="paidLabel">ainda pagas</span></div>
+  </div>
+  <p class="note">O preço da entrada avulsa varia por sala e aeroporto; no exterior é cobrado em dólar. Ajuste o valor para a sala que você mais usa.</p>
+</div>
+
+<script>
+  const brl = (n: number) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+
+  document.querySelectorAll<HTMLElement>('[data-lounge-calc]').forEach((root) => {
+    const input = (k: string) => root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!;
+    const val = (k: string) => Number(input(k).value) || 0;
+    const out = (k: string, v: string) => (root.querySelector(`[data-out="${k}"]`)!.textContent = v);
+
+    function update() {
+      const trips = val('trips');
+      const guestVisits = trips * val('guests');
+      const holderFree = input('unlimited').checked ? trips : Math.min(trips, val('free'));
+      const guestFree = Math.min(guestVisits, val('freeGuests'));
+      const covered = holderFree + guestFree;
+      const toPay = trips + guestVisits - covered;
+
+      input('free').disabled = input('unlimited').checked;
+      out('saved', brl(covered * val('price')));
+      out('covered', covered.toLocaleString('pt-BR'));
+      out('paid', brl(toPay * val('price')));
+      out('paidLabel', `em ${toPay} entrada${toPay === 1 ? '' : 's'} que você ainda pagaria`);
+    }
+
+    root.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    margin: 2.2em 0; padding: 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); color: #e2e8f0;
+  }
+  .calc h3 { color: #fff; margin: .5em 0 1em; font-size: 1.25rem; }
+  .calc .badge { background: var(--c-accent); color: var(--c-primary); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .calc { padding: 22px 18px; } }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 500; }
+  label.check { flex-direction: row; align-items: center; gap: 10px; align-self: end; padding-bottom: .5em; }
+  input {
+    width: 100%; padding: .65em .8em; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
+  }
+  input:disabled { opacity: .45; }
+  input[type='checkbox'] { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--c-accent); }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+  .result div { background: rgba(255,255,255,.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .result strong { display: block; font: 700 1.4rem var(--font-head); color: var(--c-accent); }
+  .result span { font-size: .8rem; }
+  .note { font-size: .78rem; color: #a0aec0; margin: 16px 0 0; }
+</style>
