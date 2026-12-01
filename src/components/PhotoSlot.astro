@@ -1,0 +1,47 @@
+---
+// Espaço para foto própria do autor dentro de um post.
+// Sem `src`, o espaço fica oculto para os leitores e só aparece com ?fotos no endereço,
+// para o autor ver onde cada foto vai entrar. Com `src`, mostra a foto com legenda e crédito.
+// As fotos ficam em public/fotos/<post>/ e são referenciadas como /fotos/<post>/arquivo.jpg.
+interface Props {
+  label: string;      // o que a foto deve mostrar, por exemplo "Swan Boats na lagoa"
+  src?: string;
+  alt?: string;
+  caption?: string;
+}
+const { label, src, alt = label, caption } = Astro.props;
+---
+{src ? (
+  <figure class="photo">
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+    <figcaption>{caption ?? label} <span>· Foto: Passageiro Premium</span></figcaption>
+  </figure>
+) : (
+  <figure class="photo-slot" aria-hidden="true">
+    <span class="icon">📷</span>
+    <span class="text">Espaço para sua foto</span>
+    <span class="label">{label}</span>
+  </figure>
+)}
+
+<script>
+  if (new URLSearchParams(location.search).has('fotos')) {
+    document.documentElement.classList.add('show-photo-slots');
+  }
+</script>
+
+<style>
+  .photo { margin: 1.8em 0; }
+  .photo img { width: 100%; height: auto; border-radius: var(--radius); margin: 0; }
+  .photo figcaption { margin-top: .6em; font-size: .85rem; color: var(--c-muted); text-align: center; }
+  .photo figcaption span { opacity: .8; }
+
+  .photo-slot {
+    display: none; margin: 1.8em 0; padding: 36px 20px; text-align: center;
+    border: 2px dashed var(--c-accent); border-radius: var(--radius); background: #fffaf0;
+  }
+  :global(.show-photo-slots) .photo-slot { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .icon { font-size: 2rem; }
+  .text { font: 600 1rem var(--font-head); color: var(--c-primary); }
+  .label { font-size: .9rem; color: var(--c-muted); }
+</style>

@@ -37,3 +37,9 @@ Processo de criação em três etapas, uma de cada vez, sem pular nenhuma. Etapa
 - Frontmatter: `title` (4 camadas), `description` (até ~155 caracteres), `pubDate`, `heroImage`, `category` (milhas | destinos | dicas | salas-vip), `tags`.
 - Pesquisar dados atuais na web; quando um dado não for confirmado em fonte oficial, usar linguagem cautelosa e incluir aviso no fim do post. Listar as fontes para o autor na resposta.
 - Rodar `npx astro build` antes de publicar; publicar com push para `main` (a Vercel faz o deploy automático).
+
+## Fotos do autor
+
+- O autor quer espaços para fotos tiradas por ele em todo post novo (principalmente em posts de destinos). Use o componente `PhotoSlot` (`.mdx`) com um `label` dizendo o que a foto deve mostrar, por exemplo `<PhotoSlot label="Swan Boats na lagoa do Public Garden" />`. Coloque um espaço depois de cada seção principal.
+- Sem `src`, o espaço fica oculto para os leitores e só aparece com `?fotos` no fim do endereço do post.
+- Quando o autor mandar uma foto, prepare-a com `python3 scripts/preparar-foto.py <original> public/fotos/<slug-do-post>/<nome>.jpg` (redimensiona e remove metadados, inclusive GPS) e preencha `src="/fotos/<slug-do-post>/<nome>.jpg"`, `alt` e, se quiser, `caption` no `PhotoSlot` correspondente.
