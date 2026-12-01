@@ -1,0 +1,95 @@
+---
+// Planejador de milhas para a família viajar a Orlando:
+// milhas necessárias, meses para juntar com transferências bonificadas e economia frente à passagem em dinheiro.
+---
+<div class="calc" data-orlando-calc>
+  <span class="badge">Ferramenta exclusiva</span>
+  <h3>Em quanto tempo a família junta as milhas para Orlando?</h3>
+
+  <div class="grid">
+    <label>Passageiros com assento (2 anos ou mais)
+      <input type="number" min="1" step="1" value="4" data-in="pax" />
+    </label>
+    <label>Milhas por trecho, por pessoa
+      <input type="number" min="0" step="1000" value="45000" data-in="miles" />
+    </label>
+    <label>Pontos do cartão por mês (soma da família)
+      <input type="number" min="0" step="1000" value="15000" data-in="monthly" />
+    </label>
+    <label>Bônus nas transferências (%)
+      <input type="number" min="0" step="10" value="80" data-in="bonus" />
+    </label>
+    <label>Passagem em dinheiro por pessoa, ida e volta (R$)
+      <input type="number" min="0" step="100" value="5000" data-in="cash" />
+    </label>
+    <label>Taxas da emissão por pessoa, ida e volta (R$)
+      <input type="number" min="0" step="50" value="700" data-in="fees" />
+    </label>
+    <label class="full check">
+      <input type="checkbox" checked data-in="roundtrip" /> Ida e volta
+    </label>
+  </div>
+
+  <div class="result">
+    <div><strong data-out="total">0</strong><span>milhas para a família</span></div>
+    <div><strong data-out="months">0</strong><span data-out="monthsLabel">meses para juntar</span></div>
+    <div><strong data-out="saving">R$ 0</strong><span data-out="savingLabel">de economia</span></div>
+  </div>
+  <p class="note">Simulação simplificada. O valor em milhas muda com a data, a companhia e a temporada; as taxas também variam. Bebês de colo pagam uma taxa à parte, que não entra na conta.</p>
+</div>
+
+<script>
+  const fmt = (n: number) => Math.round(n).toLocaleString('pt-BR');
+  const brl = (n: number) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+
+  document.querySelectorAll<HTMLElement>('[data-orlando-calc]').forEach((root) => {
+    const input = (k: string) => root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!;
+    const val = (k: string) => Number(input(k).value) || 0;
+    const out = (k: string, v: string) => (root.querySelector(`[data-out="${k}"]`)!.textContent = v);
+
+    function update() {
+      const legs = input('roundtrip').checked ? 2 : 1;
+      const total = val('pax') * val('miles') * legs;
+      const perMonth = val('monthly') * (1 + val('bonus') / 100);
+      const months = perMonth ? Math.ceil(total / perMonth) : 0;
+      // Preço em dinheiro e taxas são informados para ida e volta; só ida conta metade
+      const share = legs / 2;
+      const saving = val('pax') * (val('cash') - val('fees')) * share;
+      const perThousand = total ? (saving / total) * 1000 : 0;
+
+      out('total', fmt(total));
+      out('months', perMonth ? String(months) : '—');
+      out('monthsLabel', perMonth ? `meses juntando ${fmt(perMonth)} milhas/mês` : 'informe os pontos por mês');
+      out('saving', brl(saving));
+      out('savingLabel', `de economia (cada 1.000 milhas valem ${brl(perThousand)})`);
+    }
+
+    root.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    margin: 2.2em 0; padding: 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); color: #e2e8f0;
+  }
+  .calc h3 { color: #fff; margin: .5em 0 1em; font-size: 1.25rem; }
+  .calc .badge { background: var(--c-accent); color: var(--c-primary); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .calc { padding: 22px 18px; } }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 500; }
+  label.check { flex-direction: row; align-items: center; gap: 10px; }
+  input {
+    width: 100%; padding: .65em .8em; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
+  }
+  input[type='checkbox'] { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--c-accent); }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+  .result div { background: rgba(255,255,255,.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .result strong { display: block; font: 700 1.4rem var(--font-head); color: var(--c-accent); }
+  .result span { font-size: .8rem; }
+  .note { font-size: .78rem; color: #a0aec0; margin: 16px 0 0; }
+</style>
