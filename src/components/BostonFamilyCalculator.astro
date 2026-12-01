@@ -1,0 +1,112 @@
+---
+// Orçamento de atrações de Boston para a família (preços aproximados de 2026, em US$).
+const attractions = [
+  { id: 'aquarium', name: 'New England Aquarium', adult: 39.95, child: 30.95, note: 'criança de 3 a 11 anos' },
+  { id: 'science', name: 'Museum of Science', adult: 33, child: 28, note: 'preço infantil por faixa de idade' },
+  { id: 'teaparty', name: 'Boston Tea Party Ships & Museum', adult: 35, child: 24, note: 'criança de 5 a 12 anos' },
+  { id: 'swan', name: 'Swan Boats (Public Garden)', adult: 4.75, child: 3.25, note: 'passeio de 15 minutos' },
+  { id: 'freedom', name: 'Freedom Trail (por conta própria)', adult: 0, child: 0, note: 'trilha de cerca de 4 km' },
+  { id: 'constitution', name: 'USS Constitution', adult: 0, child: 0, note: 'adultos levam documento com foto' },
+];
+---
+<div class="calc" data-boston-calc data-items={JSON.stringify(attractions)}>
+  <span class="badge">Ferramenta exclusiva</span>
+  <h3>Quanto a família vai gastar com as atrações?</h3>
+
+  <div class="grid">
+    <label>Adultos
+      <input type="number" min="0" step="1" value="2" data-in="adults" />
+    </label>
+    <label>Crianças
+      <input type="number" min="0" step="1" value="2" data-in="kids" />
+    </label>
+    <label class="full">Cotação do dólar (R$)
+      <input type="number" min="0" step="0.01" value="5.50" data-in="rate" />
+    </label>
+  </div>
+
+  <fieldset class="list">
+    <legend>Escolha as atrações</legend>
+    {attractions.map((a) => (
+      <label class="item">
+        <input type="checkbox" value={a.id} checked data-attraction />
+        <span class="info">
+          <span class="name">{a.name}</span>
+          <span class="price">{a.adult === 0 ? 'Grátis' : `US$ ${a.adult.toFixed(2).replace('.', ',')} adulto · US$ ${a.child.toFixed(2).replace('.', ',')} criança`} <em>({a.note})</em></span>
+        </span>
+      </label>
+    ))}
+  </fieldset>
+
+  <div class="result">
+    <div><strong data-out="usd">US$ 0</strong><span>total em dólar</span></div>
+    <div><strong data-out="brl">R$ 0</strong><span>total em reais (sem IOF)</span></div>
+    <div><strong data-out="per">R$ 0</strong><span>por pessoa</span></div>
+  </div>
+  <p class="note">Preços aproximados de 2026, que costumam subir a cada temporada. Crianças pequenas costumam entrar de graça; confira as faixas de idade no site de cada atração.</p>
+</div>
+
+<script>
+  type Item = { id: string; adult: number; child: number };
+  const usd = (n: number) => 'US$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const brl = (n: number) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+
+  document.querySelectorAll<HTMLElement>('[data-boston-calc]').forEach((root) => {
+    const items: Item[] = JSON.parse(root.dataset.items!);
+    const val = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!.value) || 0;
+    const out = (k: string, v: string) => (root.querySelector(`[data-out="${k}"]`)!.textContent = v);
+
+    function update() {
+      const chosen = new Set(
+        [...root.querySelectorAll<HTMLInputElement>('[data-attraction]:checked')].map((c) => c.value)
+      );
+      const adults = val('adults');
+      const kids = val('kids');
+      const total = items
+        .filter((i) => chosen.has(i.id))
+        .reduce((sum, i) => sum + i.adult * adults + i.child * kids, 0);
+      const people = adults + kids;
+
+      out('usd', usd(total));
+      out('brl', brl(total * val('rate')));
+      out('per', people ? brl((total * val('rate')) / people) : 'R$ 0');
+    }
+
+    root.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    margin: 2.2em 0; padding: 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); color: #e2e8f0;
+  }
+  .calc h3 { color: #fff; margin: .5em 0 1em; font-size: 1.25rem; }
+  .calc .badge { background: var(--c-accent); color: var(--c-primary); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .calc { padding: 22px 18px; } }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 500; }
+  input[type='number'] {
+    width: 100%; padding: .65em .8em; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
+  }
+  .list { border: 0; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
+  .list legend { font-weight: 600; color: #fff; margin-bottom: 10px; padding: 0; }
+  .item {
+    flex-direction: row; align-items: center; gap: 12px; cursor: pointer;
+    background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px 14px;
+  }
+  .item input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--c-accent); }
+  .info { display: flex; flex-direction: column; gap: 2px; }
+  .name { color: #fff; font-weight: 600; }
+  .price { font-size: .78rem; color: #cbd5e0; font-weight: 400; }
+  .price em { color: #a0aec0; }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+  .result div { background: rgba(255,255,255,.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .result strong { display: block; font: 700 1.4rem var(--font-head); color: var(--c-accent); }
+  .result span { font-size: .8rem; }
+  .note { font-size: .78rem; color: #a0aec0; margin: 16px 0 0; }
+</style>
