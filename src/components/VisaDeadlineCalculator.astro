@@ -1,0 +1,97 @@
+---
+// Calculadora de prazo do visto americano: até quando agendar e custo da taxa para a família.
+---
+<div class="calc" data-visa-calc>
+  <span class="badge">Ferramenta exclusiva</span>
+  <h3>Até quando a família precisa agendar o visto?</h3>
+
+  <div class="grid">
+    <label>Data da viagem
+      <input type="date" data-in="trip" />
+    </label>
+    <label>Espera pela entrevista no consulado (dias)
+      <input type="number" min="0" step="5" value="90" data-in="wait" />
+    </label>
+    <label>Pessoas que vão tirar o visto
+      <input type="number" min="1" step="1" value="4" data-in="people" />
+    </label>
+    <label>Cotação do dólar (R$)
+      <input type="number" min="0" step="0.01" value="5.50" data-in="rate" />
+    </label>
+  </div>
+
+  <div class="result">
+    <div><strong data-out="deadline">—</strong><span>data limite para agendar</span></div>
+    <div><strong data-out="left">—</strong><span data-out="leftLabel">dias até a data limite</span></div>
+    <div><strong data-out="fee">R$ 0</strong><span>taxa consular da família</span></div>
+  </div>
+  <p class="verdict" data-out="verdict"></p>
+  <p class="note">A conta soma a espera informada, 15 dias para a devolução do passaporte e 30 dias de folga. Consulte a espera atual de cada consulado no site oficial do Departamento de Estado. Taxa de US$ 185 por pessoa, valor de 2026.</p>
+</div>
+
+<script>
+  const FEE_USD = 185;
+  const PASSPORT_DAYS = 15;
+  const SAFETY_DAYS = 30;
+  const day = 24 * 60 * 60 * 1000;
+
+  document.querySelectorAll<HTMLElement>('[data-visa-calc]').forEach((root) => {
+    const input = (k: string) => root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!;
+    const val = (k: string) => Number(input(k).value) || 0;
+    const out = (k: string, v: string) => (root.querySelector(`[data-out="${k}"]`)!.textContent = v);
+
+    // Data padrão: daqui a 8 meses
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const def = new Date(today.getTime() + 240 * day);
+    input('trip').value = def.toISOString().slice(0, 10);
+
+    function update() {
+      const fee = val('people') * FEE_USD * val('rate');
+      out('fee', 'R$ ' + Math.round(fee).toLocaleString('pt-BR'));
+
+      const trip = input('trip').valueAsDate;
+      if (!trip) return;
+      const deadline = new Date(trip.getTime() - (val('wait') + PASSPORT_DAYS + SAFETY_DAYS) * day);
+      const left = Math.round((deadline.getTime() - today.getTime()) / day);
+
+      out('deadline', deadline.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+      out('left', left >= 0 ? String(left) : String(-left));
+      out('leftLabel', left >= 0 ? 'dias até a data limite' : 'dias de atraso');
+      out(
+        'verdict',
+        left >= 30
+          ? 'Você está dentro do prazo. Preencha o DS-160 e agende assim que possível.'
+          : left >= 0
+            ? 'O prazo está apertado: preencha o DS-160 e agende ainda esta semana.'
+            : 'O prazo já passou: procure um consulado com espera menor ou considere mudar a data da viagem.'
+      );
+    }
+
+    root.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    margin: 2.2em 0; padding: 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); color: #e2e8f0;
+  }
+  .calc h3 { color: #fff; margin: .5em 0 1em; font-size: 1.25rem; }
+  .calc .badge { background: var(--c-accent); color: var(--c-primary); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .calc { padding: 22px 18px; } }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 500; }
+  input {
+    width: 100%; padding: .65em .8em; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
+  }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+  .result div { background: rgba(255,255,255,.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .result strong { display: block; font: 700 1.4rem var(--font-head); color: var(--c-accent); }
+  .result span { font-size: .8rem; }
+  .verdict { margin: 16px 0 0; font-weight: 600; color: #fff; }
+  .note { font-size: .78rem; color: #a0aec0; margin: 10px 0 0; }
+</style>

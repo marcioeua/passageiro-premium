@@ -1,0 +1,87 @@
+---
+// Compara a diária all inclusive com hotel + refeições pagas à parte.
+---
+<div class="calc" data-ai-calc>
+  <span class="badge">Ferramenta exclusiva</span>
+  <h3>All inclusive compensa para vocês?</h3>
+
+  <div class="grid">
+    <label>Noites
+      <input type="number" min="1" step="1" value="5" data-in="nights" />
+    </label>
+    <label>Diária all inclusive do casal (R$)
+      <input type="number" min="0" step="50" value="2000" data-in="ai" />
+    </label>
+    <label>Diária de hotel só com café da manhã (R$)
+      <input type="number" min="0" step="50" value="1300" data-in="hotel" />
+    </label>
+    <label>Almoço e jantar por pessoa, por dia (R$)
+      <input type="number" min="0" step="10" value="250" data-in="meals" />
+    </label>
+    <label class="full">Bebidas e petiscos por pessoa, por dia (R$)
+      <input type="number" min="0" step="10" value="120" data-in="drinks" />
+    </label>
+  </div>
+
+  <div class="result">
+    <div><strong data-out="aiTotal">R$ 0</strong><span>total all inclusive</span></div>
+    <div><strong data-out="hotelTotal">R$ 0</strong><span>hotel + gastos à parte</span></div>
+    <div><strong data-out="diff">R$ 0</strong><span data-out="diffLabel">de diferença</span></div>
+  </div>
+  <p class="verdict" data-out="verdict"></p>
+  <p class="note">Valores de exemplo para um casal. Restaurantes dentro de resorts costumam cobrar mais que os da cidade; ajuste os gastos ao destino.</p>
+</div>
+
+<script>
+  const brl = (n: number) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+
+  document.querySelectorAll<HTMLElement>('[data-ai-calc]').forEach((root) => {
+    const val = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!.value) || 0;
+    const out = (k: string, v: string) => (root.querySelector(`[data-out="${k}"]`)!.textContent = v);
+
+    function update() {
+      const n = val('nights');
+      const aiTotal = n * val('ai');
+      const hotelTotal = n * (val('hotel') + 2 * (val('meals') + val('drinks')));
+      const diff = hotelTotal - aiTotal;
+
+      out('aiTotal', brl(aiTotal));
+      out('hotelTotal', brl(hotelTotal));
+      out('diff', brl(Math.abs(diff)));
+      out('diffLabel', diff >= 0 ? 'a favor do all inclusive' : 'a favor do hotel comum');
+      out(
+        'verdict',
+        diff >= 0
+          ? 'Para o seu perfil de consumo, o all inclusive sai mais barato, além da comodidade de não pensar em contas.'
+          : 'Para o seu perfil de consumo, hotel comum com refeições à parte sai mais barato.'
+      );
+    }
+
+    root.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    margin: 2.2em 0; padding: 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); color: #e2e8f0;
+  }
+  .calc h3 { color: #fff; margin: .5em 0 1em; font-size: 1.25rem; }
+  .calc .badge { background: var(--c-accent); color: var(--c-primary); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .calc { padding: 22px 18px; } }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 500; }
+  input {
+    width: 100%; padding: .65em .8em; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
+  }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+  .result div { background: rgba(255,255,255,.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .result strong { display: block; font: 700 1.4rem var(--font-head); color: var(--c-accent); }
+  .result span { font-size: .8rem; }
+  .verdict { margin: 16px 0 0; font-weight: 600; color: #fff; }
+  .note { font-size: .78rem; color: #a0aec0; margin: 10px 0 0; }
+</style>

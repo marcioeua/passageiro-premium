@@ -1,0 +1,88 @@
+---
+// Calculadora de transferência bonificada: milhas recebidas e custo do milheiro.
+---
+<div class="calc" data-transfer-calc>
+  <span class="badge">Ferramenta exclusiva</span>
+  <h3>Quanto custa o seu milheiro nesta transferência?</h3>
+
+  <div class="grid">
+    <label>Pontos que você vai transferir
+      <input type="number" min="0" step="1000" value="50000" data-in="points" />
+    </label>
+    <label>Bônus da campanha (%)
+      <input type="number" min="0" step="5" value="80" data-in="bonus" />
+    </label>
+    <label>Quanto custaram 1.000 pontos (R$)
+      <input type="number" min="0" step="1" value="35" data-in="cost" />
+    </label>
+    <label>Paridade (milhas por ponto)
+      <input type="number" min="0" step="0.1" value="1" data-in="parity" />
+    </label>
+    <label class="full">Milheiro que você considera um bom negócio (R$)
+      <input type="number" min="0" step="1" value="20" data-in="target" />
+    </label>
+  </div>
+
+  <div class="result">
+    <div><strong data-out="miles">0</strong><span>milhas recebidas</span></div>
+    <div><strong data-out="cpm">R$ 0</strong><span>custo de 1.000 milhas</span></div>
+    <div><strong data-out="needed">0%</strong><span>bônus mínimo para a sua meta</span></div>
+  </div>
+  <p class="verdict" data-out="verdict"></p>
+  <p class="note">Se os pontos vieram de gastos que você faria de qualquer jeito no cartão, informe o custo como zero ou como o valor que você abriu mão (por exemplo, o cashback que deixaria de ganhar).</p>
+</div>
+
+<script>
+  const brl = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  document.querySelectorAll<HTMLElement>('[data-transfer-calc]').forEach((root) => {
+    const val = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!.value) || 0;
+    const out = (k: string, v: string) => (root.querySelector(`[data-out="${k}"]`)!.textContent = v);
+
+    function update() {
+      const miles = val('points') * val('parity') * (1 + val('bonus') / 100);
+      const spent = (val('points') / 1000) * val('cost');
+      const cpm = miles ? (spent / miles) * 1000 : 0;
+      // Bônus que faz o milheiro cair até a meta: custo por ponto / (meta × paridade) − 1
+      const target = val('target');
+      const needed = target && val('parity') ? Math.max(0, (val('cost') / (target * val('parity')) - 1) * 100) : 0;
+
+      out('miles', Math.round(miles).toLocaleString('pt-BR'));
+      out('cpm', brl(cpm));
+      out('needed', Math.ceil(needed) + '%');
+      out(
+        'verdict',
+        cpm <= target
+          ? `Bom negócio: o milheiro sai por ${brl(cpm)}, dentro da sua meta de ${brl(target)}.`
+          : `Ainda caro: o milheiro sai por ${brl(cpm)}. Espere uma campanha com pelo menos ${Math.ceil(needed)}% de bônus.`
+      );
+    }
+
+    root.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    margin: 2.2em 0; padding: 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); color: #e2e8f0;
+  }
+  .calc h3 { color: #fff; margin: .5em 0 1em; font-size: 1.25rem; }
+  .calc .badge { background: var(--c-accent); color: var(--c-primary); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .calc { padding: 22px 18px; } }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 500; }
+  input {
+    width: 100%; padding: .65em .8em; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
+  }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+  .result div { background: rgba(255,255,255,.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .result strong { display: block; font: 700 1.4rem var(--font-head); color: var(--c-accent); }
+  .result span { font-size: .8rem; }
+  .verdict { margin: 16px 0 0; font-weight: 600; color: #fff; }
+  .note { font-size: .78rem; color: #a0aec0; margin: 10px 0 0; }
+</style>
