@@ -53,6 +53,5 @@ Conteúdo aqui...
 
 ## Deploy na Vercel e domínio
 
-- Sem domínio próprio: a Vercel usa o endereço `*.vercel.app` automaticamente (sitemap, robots e canonical já saem certos).
-- Com domínio: em **Vercel → Settings → Domains** adicione o domínio e, em **Settings → Environment Variables**,
-  crie `SITE_URL=https://www.seudominio.com.br`. Faça um novo deploy. Nada no código precisa mudar.
+- Domínio oficial: `https://www.passageiropremium.com`, definido em `astro.config.mjs`.
+- O domínio é configurado em **Vercel → Settings → Domains**; os registros de DNS ficam no registrador.

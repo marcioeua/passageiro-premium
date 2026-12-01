@@ -1,6 +1,6 @@
 # Passageiro Premium — instruções do projeto
 
-Blog de viagens em Astro, monetizado com Google AdSense. Nicho: viagens premium pagando menos (milhas, pontos, salas VIP, classe executiva, hotéis, destinos). Todo conteúdo em português do Brasil.
+Blog de viagens em Astro, monetizado com Google AdSense. Domínio: https://www.passageiropremium.com (Vercel). Nicho: viagens premium pagando menos (milhas, pontos, salas VIP, classe executiva, hotéis, destinos). Todo conteúdo em português do Brasil.
 
 ## Títulos: Técnica das 4 Camadas (obrigatória em todo post novo)
 
