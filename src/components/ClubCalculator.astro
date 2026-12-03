@@ -1,0 +1,86 @@
+---
+// Calculadora de clube de assinatura de milhas: custo do milheiro do clube x compra avulsa.
+interface Props { program?: string; fee?: number; miles?: number; }
+const { program = 'do clube', fee = 50, miles = 1000 } = Astro.props;
+---
+<div class="calc" data-club-calc>
+  <span class="badge">Ferramenta exclusiva</span>
+  <h3>O clube {program} compensa para você?</h3>
+
+  <div class="grid">
+    <label>Mensalidade do plano (R$)
+      <input type="number" min="0" step="1" value={fee} data-in="fee" />
+    </label>
+    <label>Milhas creditadas por mês
+      <input type="number" min="0" step="500" value={miles} data-in="miles" />
+    </label>
+    <label>Meses de assinatura
+      <input type="number" min="1" step="1" value="12" data-in="months" />
+    </label>
+    <label>Preço de 1.000 milhas numa boa promoção (R$)
+      <input type="number" min="0" step="1" value="35" data-in="market" />
+    </label>
+  </div>
+
+  <div class="result">
+    <div><strong data-out="total">0</strong><span>milhas no período</span></div>
+    <div><strong data-out="cpm">R$ 0</strong><span>custo de 1.000 milhas no clube</span></div>
+    <div><strong data-out="diff">R$ 0</strong><span data-out="diffLabel">de diferença</span></div>
+  </div>
+  <p class="verdict" data-out="verdict"></p>
+  <p class="note">Não inclui os benefícios extras do clube, como bônus maiores em transferências e descontos na compra de milhas, que podem tornar a assinatura mais vantajosa.</p>
+</div>
+
+<script>
+  const brl = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  document.querySelectorAll<HTMLElement>('[data-club-calc]').forEach((root) => {
+    const val = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!.value) || 0;
+    const out = (k: string, v: string) => (root.querySelector(`[data-out="${k}"]`)!.textContent = v);
+
+    function update() {
+      const total = val('miles') * val('months');
+      const paid = val('fee') * val('months');
+      const cpm = total ? (paid / total) * 1000 : 0;
+      const marketCost = (total / 1000) * val('market');
+      const diff = marketCost - paid;
+
+      out('total', Math.round(total).toLocaleString('pt-BR'));
+      out('cpm', brl(cpm));
+      out('diff', brl(Math.abs(diff)));
+      out('diffLabel', diff >= 0 ? 'de economia com o clube' : 'a mais que comprar na promoção');
+      out(
+        'verdict',
+        diff >= 0
+          ? `O clube sai mais barato: as milhas custam ${brl(cpm)} o milheiro, contra ${brl(val('market'))} na promoção.`
+          : `Comprar milhas numa boa promoção sai mais barato que o clube, a não ser que você aproveite os outros benefícios.`
+      );
+    }
+
+    root.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    margin: 2.2em 0; padding: 28px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); color: #e2e8f0;
+  }
+  .calc h3 { color: #fff; margin: .5em 0 1em; font-size: 1.25rem; }
+  .calc .badge { background: var(--c-accent); color: var(--c-primary); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .calc { padding: 22px 18px; } }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 500; }
+  input {
+    width: 100%; padding: .65em .8em; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.95); color: var(--c-text); font: 500 .95rem var(--font-body);
+  }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+  .result div { background: rgba(255,255,255,.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .result strong { display: block; font: 700 1.4rem var(--font-head); color: var(--c-accent); }
+  .result span { font-size: .8rem; }
+  .verdict { margin: 16px 0 0; font-weight: 600; color: #fff; }
+  .note { font-size: .78rem; color: #a0aec0; margin: 10px 0 0; }
+</style>

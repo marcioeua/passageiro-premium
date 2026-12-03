@@ -12,6 +12,8 @@ interface Props {
 const { title, description = SITE_DESCRIPTION, image, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} — Viaje melhor, gaste menos`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Redes sociais exigem endereço completo da imagem (as fotos locais começam com /fotos/)
+const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content="pt_BR" />
-{image && <meta property="og:image" content={image} />}
+{ogImage && <meta property="og:image" content={ogImage} />}
 <meta name="twitter:card" content="summary_large_image" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
