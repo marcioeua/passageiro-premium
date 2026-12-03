@@ -2,10 +2,16 @@
 import { CATEGORIES } from '../consts';
 import { getPosts } from '../utils';
 import AdSlot from './AdSlot.astro';
+import SearchForm from './SearchForm.astro';
 
 const recent = (await getPosts()).slice(0, 5);
 ---
 <aside class="sidebar">
+  <div class="widget">
+    <h4>Buscar</h4>
+    <SearchForm variant="sidebar" />
+  </div>
+
   <div class="widget about">
     <h4>Sobre o blog</h4>
     <p>Aqui você aprende a viajar de executiva, acessar salas VIP e acumular milhas sem gastar uma fortuna.</p>

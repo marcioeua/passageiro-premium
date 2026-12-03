@@ -1,5 +1,6 @@
 ---
 import { SITE_TITLE, NAV_LINKS } from '../consts';
+import SearchForm from './SearchForm.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header class="site-header">
@@ -22,6 +23,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
           <li><a href={l.href} class={path === l.href ? 'active' : ''}>{l.label}</a></li>
         ))}
       </ul>
+      <SearchForm variant="header" />
     </nav>
   </div>
 </header>

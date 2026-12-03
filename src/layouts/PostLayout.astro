@@ -31,11 +31,12 @@ const jsonLd = {
 <BaseLayout title={title} description={description} image={heroImage} type="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <header class="post-hero" style={heroImage ? `--bg:url('${heroImage}')` : ''}>
+  <header class="post-hero" data-pagefind-body style={heroImage ? `--bg:url('${heroImage}')` : ''}>
     <div class="container inner">
       <a href={`/categoria/${category}`} class="badge">{CATEGORIES[category] ?? category}</a>
       <h1>{title}</h1>
-      <p class="meta">
+      {heroImage && <meta data-pagefind-meta="image[content]" content={heroImage} />}
+      <p class="meta" data-pagefind-ignore>
         Por {author} · <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> · {readingTime(post.body)}
         {updatedDate && <> · Atualizado em {formatDate(updatedDate)}</>}
       </p>
@@ -44,14 +45,14 @@ const jsonLd = {
 
   <div class="container layout-sidebar">
     <div>
-      <article class="post-box prose">
+      <article class="post-box prose" data-pagefind-body>
         <AdSlot slot="" />
         <slot />
         <AdSlot slot="" />
         {tags.length > 0 && (
           <div class="tags">{tags.map((t) => <span>#{t}</span>)}</div>
         )}
-        <ShareButtons title={title} />
+        <div data-pagefind-ignore><ShareButtons title={title} /></div>
       </article>
 
       {related.length > 0 && (

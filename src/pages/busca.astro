@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Buscar" description="Busque artigos sobre milhas, cartões, salas VIP e destinos no Passageiro Premium.">
+  <link slot="head" href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <meta slot="head" name="robots" content="noindex" />
+
+  <section class="list-hero"><div class="container"><h1>Buscar no blog</h1><p>Digite um destino, programa de milhas, cartão ou assunto.</p></div></section>
+  <div class="container">
+    <div class="search-box"><div id="busca"></div></div>
+  </div>
+
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const ui = new PagefindUI({
+        element: '#busca',
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        translations: { placeholder: 'Buscar no blog...' },
+      });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+      else document.querySelector('#busca input')?.focus();
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .list-hero { background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2)); padding: 56px 0; color: #cbd5e0; }
+  .list-hero h1 { color: #fff; margin: 0 0 .2em; }
+  .list-hero p { margin: 0; }
+  .search-box {
+    background: #fff; max-width: 860px; margin: -28px auto 48px; padding: 32px; position: relative;
+    border-radius: var(--radius); box-shadow: var(--shadow); min-height: 240px;
+    --pagefind-ui-primary: #0f2a4a;
+    --pagefind-ui-text: #2d3748;
+    --pagefind-ui-background: #ffffff;
+    --pagefind-ui-border: #e2e8f0;
+    --pagefind-ui-tag: #f7fafc;
+    --pagefind-ui-border-radius: 10px;
+    --pagefind-ui-font: 'Inter', system-ui, sans-serif;
+  }
+  @media (max-width: 600px) { .search-box { padding: 20px 16px; } }
+</style>
