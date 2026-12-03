@@ -1,0 +1,71 @@
+---
+// Aviso de cookies (LGPD). Guarda a escolha do visitante no navegador.
+// Se o visitante recusar, os anúncios do AdSense passam a ser não personalizados
+// (ver o script em BaseHead, que lê a mesma chave antes de carregar o AdSense).
+// O link "Preferências de cookies" no rodapé reabre o aviso.
+---
+<div class="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" data-cookie-banner hidden>
+  <p>
+    Usamos cookies para melhorar sua experiência e exibir anúncios. Você pode aceitar todos ou recusar os cookies
+    de publicidade personalizada. Saiba mais na nossa <a href="/politica-de-privacidade">Política de Privacidade</a>.
+  </p>
+  <div class="actions">
+    <button type="button" class="refuse" data-cookie-choice="refused">Recusar</button>
+    <button type="button" class="accept" data-cookie-choice="accepted">Aceitar</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'pp-cookie-consent';
+  const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
+
+  const read = () => {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  };
+
+  if (banner) {
+    if (!read()) banner.hidden = false;
+
+    banner.querySelectorAll<HTMLButtonElement>('[data-cookie-choice]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const before = read();
+        try { localStorage.setItem(KEY, btn.dataset.cookieChoice!); } catch {}
+        banner.hidden = true;
+        // Mudou de ideia depois de já ter escolhido: recarrega para os anúncios respeitarem a nova escolha
+        if (before && before !== btn.dataset.cookieChoice) location.reload();
+      })
+    );
+
+    document.querySelectorAll('[data-cookie-settings]').forEach((link) =>
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        banner.hidden = false;
+      })
+    );
+  }
+</script>
+
+<style>
+  .cookie-banner {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 100;
+    max-width: 760px; margin: 0 auto; padding: 18px 20px;
+    display: flex; align-items: center; gap: 18px;
+    background: #fff; color: var(--c-text); border-top: 4px solid var(--c-accent);
+    border-radius: var(--radius); box-shadow: 0 10px 40px rgba(15,42,74,.35);
+    font-size: .9rem; line-height: 1.5;
+  }
+  .cookie-banner[hidden] { display: none; }
+  .cookie-banner p { margin: 0; flex: 1; }
+  .cookie-banner a { color: var(--c-primary-2); text-decoration: underline; }
+  .actions { display: flex; gap: 10px; flex-shrink: 0; }
+  button {
+    border: 0; cursor: pointer; padding: .65em 1.3em; border-radius: 999px;
+    font: 600 .88rem var(--font-body);
+  }
+  .accept { background: var(--c-accent); color: var(--c-primary); }
+  .refuse { background: transparent; color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-border); }
+  @media (max-width: 600px) {
+    .cookie-banner { flex-direction: column; align-items: stretch; gap: 14px; left: 12px; right: 12px; bottom: 12px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+</style>

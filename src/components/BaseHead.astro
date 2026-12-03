@@ -37,6 +37,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
 
 {ADSENSE_CLIENT && (
+  <script is:inline>
+    // Anúncios não personalizados até o visitante aceitar os cookies (ver CookieBanner)
+    try {
+      if (localStorage.getItem('pp-cookie-consent') !== 'accepted') {
+        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+      }
+    } catch (e) {
+      (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+    }
+  </script>
+)}
+{ADSENSE_CLIENT && (
   <script
     async
     src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}

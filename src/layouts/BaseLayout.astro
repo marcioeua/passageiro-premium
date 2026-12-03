@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import { SITE_LANG } from '../consts';
 
 interface Props {
@@ -21,5 +22,6 @@ interface Props {
     <Header />
     <main><slot /></main>
     <Footer />
+    <CookieBanner />
   </body>
 </html>
