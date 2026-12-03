@@ -11,4 +11,6 @@ const site = process.env.SITE_URL ?? (process.env.VERCEL ? SITE : 'http://localh
 export default defineConfig({
   site,
   integrations: [mdx(), sitemap()],
+  // CSS embutido no HTML: a página nunca aparece sem estilo se um arquivo .css separado falhar ao carregar
+  build: { inlineStylesheets: 'always' },
 });
