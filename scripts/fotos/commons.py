@@ -12,15 +12,15 @@ OK_LICENSES = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0|Public domain|PD.*)$", re.I
 
 def get(url):
     import time, urllib.error
-    for attempt in range(6):
+    for attempt in range(8):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 5:
+            if e.code != 429 or attempt == 7:
                 raise
-            time.sleep(5 * (attempt + 1))
+            time.sleep(10 * (attempt + 1))  # o Commons pede pausas cada vez maiores
 
 def strip(html):
     return re.sub(r"<[^>]+>", "", html or "").strip()
@@ -52,9 +52,17 @@ def search(query, n=8):
 def sheet(cands, dest):
     tiles = []
     for i, c in enumerate(cands):
-        try:
-            img = Image.open(io.BytesIO(get(re.sub(r"/[0-9]+px-", "/500px-", c["thumb"])))).convert("RGB")
-        except Exception:
+        img = None
+        # Miniaturas: uma tentativa só por tamanho, sem esperas longas (o limite do Commons é rígido aqui)
+        for size in ("330px-", "250px-", "500px-"):
+            try:
+                req = urllib.request.Request(re.sub(r"/[0-9]+px-", "/" + size, c["thumb"]), headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    img = Image.open(io.BytesIO(r.read())).convert("RGB")
+                break
+            except Exception:
+                continue
+        if img is None:
             img = Image.new("RGB", (480, 320), "gray")
         img.thumbnail((480, 320))
         tile = Image.new("RGB", (480, 340), "white"); tile.paste(img, (0, 20))
