@@ -10,9 +10,10 @@ export const SITE_LANG = 'pt-BR';
 export const ADSENSE_CLIENT = '';
 
 export const NAV_LINKS = [
-  { href: '/', label: 'Início' },
   { href: '/categoria/milhas', label: 'Milhas' },
   { href: '/categoria/destinos', label: 'Destinos' },
+  { href: '/categoria/cartoes', label: 'Cartões' },
+  { href: '/categoria/salas-vip', label: 'Salas VIP' },
   { href: '/categoria/dicas', label: 'Dicas' },
   { href: '/blog', label: 'Blog' },
 ];
@@ -21,6 +22,7 @@ export const CATEGORIES: Record<string, string> = {
   milhas: 'Milhas e Pontos',
   destinos: 'Destinos',
   dicas: 'Dicas de Viagem',
+  cartoes: 'Cartões de Crédito',
   'salas-vip': 'Salas VIP',
 };
 
