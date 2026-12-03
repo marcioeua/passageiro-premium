@@ -15,7 +15,6 @@ export const NAV_LINKS = [
   { href: '/categoria/destinos', label: 'Destinos' },
   { href: '/categoria/dicas', label: 'Dicas' },
   { href: '/blog', label: 'Blog' },
-  { href: '/sobre', label: 'Sobre' },
 ];
 
 export const CATEGORIES: Record<string, string> = {
