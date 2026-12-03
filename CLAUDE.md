@@ -53,6 +53,4 @@ Processo de criação em três etapas, uma de cada vez, sem pular nenhuma. Etapa
 
 ## Tarefas pendentes
 
-Lote de 40 artigos novos (8 por categoria), pausado a pedido do autor em dezembro de 2026. Feitos: os 8 de **Milhas**, os 8 de **Destinos**, os 8 de **Cartões** e os 8 de **Salas VIP**. Faltam 8, todos com 4 camadas, mínimo de 1.500 palavras, 2 fotos do Commons, perguntas frequentes, aviso final e sem conclusão:
-
-- **Dicas:** Como Montar a Mala de Mão para Voo Internacional Longo com Crianças Pequenas; Como Evitar o Jet Lag em Viagens para a Europa com Crianças; Como Usar Internet no Celular nos Estados Unidos com eSIM; Como Alugar Carro em Orlando para Viagem em Família com Crianças; Quanto Levar de Dinheiro em Espécie para Viagem aos Estados Unidos; Como Despachar Bagagem em Voos Internacionais com Conexão nos Estados Unidos; Como Passar pela Imigração Americana com Crianças sem Estresse; Como Encontrar Passagens Aéreas Baratas para a Europa na Alta Temporada.
+Lote de 40 artigos novos (8 por categoria) concluído em dezembro de 2026: Milhas, Destinos, Cartões, Salas VIP e Dicas. Nenhum artigo pendente.
