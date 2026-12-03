@@ -36,6 +36,7 @@ Processo de criação em três etapas, uma de cada vez, sem pular nenhuma. Etapa
 - Arquivos em `src/content/blog/` (`.md`, ou `.mdx` quando usar componentes como `AccorCalculator`).
 - Frontmatter: `title` (4 camadas), `description` (até ~155 caracteres), `pubDate`, `heroImage`, `category` (milhas | destinos | dicas | salas-vip), `tags`.
 - Pesquisar dados atuais na web; quando um dado não for confirmado em fonte oficial, usar linguagem cautelosa e incluir aviso no fim do post. Listar as fontes para o autor na resposta.
+- **Não incluir seção de conclusão** (nada de "## Conclusão" ou parágrafo de fechamento resumindo o artigo). O post termina nas perguntas frequentes, seguidas do aviso em itálico sobre a data das informações.
 - Rodar `npx astro build` antes de publicar; publicar com push para `main` (a Vercel faz o deploy automático).
 
 ## Fotos do autor
