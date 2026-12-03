@@ -1,0 +1,27 @@
+---
+// Foto dentro do artigo, com legenda e crédito do autor e da licença (fotos livres do Wikimedia Commons).
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  credit: string;   // autor da foto
+  license: string;  // por exemplo "CC BY-SA 4.0"
+  source: string;   // página da foto no Commons
+}
+const { src, alt, caption, credit, license, source } = Astro.props;
+---
+<figure class="figure">
+  <img src={src} alt={alt} loading="lazy" decoding="async" width="1400" height="933" />
+  <figcaption>
+    {caption ?? alt}
+    <span class="credit">Foto: <a href={source} target="_blank" rel="noopener nofollow">{credit}</a>, {license}, via Wikimedia Commons</span>
+  </figcaption>
+</figure>
+
+<style>
+  .figure { margin: 2em 0; }
+  .figure img { width: 100%; height: auto; border-radius: var(--radius); margin: 0; aspect-ratio: auto; }
+  figcaption { margin-top: .6em; font-size: .88rem; color: var(--c-text); text-align: center; line-height: 1.5; }
+  .credit { display: block; font-size: .75rem; color: var(--c-muted); margin-top: .2em; }
+  .credit a { color: var(--c-muted); text-decoration: underline; }
+</style>

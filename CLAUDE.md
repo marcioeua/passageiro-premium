@@ -33,14 +33,20 @@ Processo de criação em três etapas, uma de cada vez, sem pular nenhuma. Etapa
 
 ## Padrão dos posts (quando o prompt do autor não disser outra coisa)
 
+- **Mínimo de 1.500 palavras** por artigo novo.
 - Arquivos em `src/content/blog/` (`.md`, ou `.mdx` quando usar componentes como `AccorCalculator`).
 - Frontmatter: `title` (4 camadas), `description` (até ~155 caracteres), `pubDate`, `heroImage`, `category` (milhas | destinos | cartoes | salas-vip | dicas), `tags`.
 - Pesquisar dados atuais na web; quando um dado não for confirmado em fonte oficial, usar linguagem cautelosa e incluir aviso no fim do post. Listar as fontes para o autor na resposta.
 - **Não incluir seção de conclusão** (nada de "## Conclusão" ou parágrafo de fechamento resumindo o artigo). O post termina nas perguntas frequentes, seguidas do aviso em itálico sobre a data das informações.
 - Rodar `npx astro build` antes de publicar; publicar com push para `main` (a Vercel faz o deploy automático).
 
-## Fotos do autor
+## Fotos
 
-- O autor quer espaços para fotos tiradas por ele em todo post novo (principalmente em posts de destinos). Use o componente `PhotoSlot` (`.mdx`) com um `label` dizendo o que a foto deve mostrar, por exemplo `<PhotoSlot label="Swan Boats na lagoa do Public Garden" />`. Coloque um espaço depois de cada seção principal.
-- Sem `src`, o espaço fica oculto para os leitores e só aparece com `?fotos` no fim do endereço do post.
-- Quando o autor mandar uma foto, prepare-a com `python3 scripts/preparar-foto.py <original> public/fotos/<slug-do-post>/<nome>.jpg` (redimensiona e remove metadados, inclusive GPS) e preencha `src="/fotos/<slug-do-post>/<nome>.jpg"`, `alt` e, se quiser, `caption` no `PhotoSlot` correspondente.
+- **Todo post tem 2 fotos boas dentro do texto**, exceto o post de Boston (`pontos-turisticos-boston-familia-verao-2027`), que tem espaços `PhotoSlot` para as fotos do próprio autor.
+- As fotos vêm do **Wikimedia Commons**, só com licença livre (CC BY, CC BY-SA, CC0 ou domínio público), e entram com o componente `Figure` (`src`, `alt`, `credit`, `license`, `source`), que mostra o crédito do autor e a licença, como as licenças exigem.
+- Fluxo com os scripts de `scripts/fotos/` (rodar a partir de uma pasta de trabalho no scratchpad):
+  1. `python3 scripts/fotos/batch.py <nome> "<busca A>" "<busca B>"`: gera uma prancha `img/<nome>/all.jpg` com as candidatas numeradas. Ver a prancha antes de escolher; descartar fotos com dados pessoais (nomes em cartões, documentos) ou que não mostrem o que o texto diz.
+  2. `python3 scripts/fotos/pick.py img/<nome>/q0 <índice> <slug> <arquivo> "<legenda>" >> f.txt`: baixa, redimensiona, remove metadados e imprime o `<Figure>`.
+  3. `python3 scripts/fotos/apply.py <slug> f.txt "<título da seção 1>" "<título da seção 2>"`: coloca as 2 fotos depois do primeiro parágrafo de cada seção.
+- O ambiente da nuvem precisa liberar commons.wikimedia.org, upload.wikimedia.org e thumb.wikimedia.org. O Commons limita buscas em paralelo: rode uma de cada vez.
+- `PhotoSlot` (só no post de Boston): sem `src`, o espaço fica oculto e aparece com `?fotos` no endereço. Quando o autor mandar uma foto, prepare-a com `python3 scripts/preparar-foto.py <original> public/fotos/<slug>/<nome>.jpg` e preencha `src`, `alt` e, se quiser, `caption`.

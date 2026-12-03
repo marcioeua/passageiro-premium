@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
-MAX_WIDTH = 1600
+MAX_WIDTH = 1400
 
 
 def main(src: str, dest: str) -> None:
@@ -20,7 +20,7 @@ def main(src: str, dest: str) -> None:
     out = Path(dest)
     out.parent.mkdir(parents=True, exist_ok=True)
     # Sem exif=..., o Pillow não grava nenhum metadado no arquivo novo
-    img.save(out, "JPEG", quality=82, optimize=True, progressive=True)
+    img.save(out, "JPEG", quality=78, optimize=True, progressive=True)
     print(f"{out} ({img.width}x{img.height}, {out.stat().st_size // 1024} KB)")
 
 
