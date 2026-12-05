@@ -6,7 +6,7 @@ import json, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 UA = "PassageiroPremiumBlog/1.0 (https://www.passageiropremium.com; contato@passageiropremium.com)"
-REPO = Path("/home/user/passageiro-premium")
+REPO = Path(__file__).resolve().parents[2]
 
 folder, idx, slug, name, alt = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
 c = json.load(open(Path(folder) / "cands.json"))[idx]

@@ -44,13 +44,20 @@ Processo de criação em três etapas, uma de cada vez, sem pular nenhuma. Etapa
 
 - **Todo post tem 2 fotos boas dentro do texto**, exceto o post de Boston (`pontos-turisticos-boston-familia-verao-2027`), que tem espaços `PhotoSlot` para as fotos do próprio autor.
 - As fotos vêm do **Wikimedia Commons**, só com licença livre (CC BY, CC BY-SA, CC0 ou domínio público), e entram com o componente `Figure` (`src`, `alt`, `credit`, `license`, `source`), que mostra o crédito do autor e a licença, como as licenças exigem.
-- Fluxo com os scripts de `scripts/fotos/` (rodar a partir de uma pasta de trabalho no scratchpad):
+- Fluxo com os scripts de `scripts/fotos/` (rodar a partir de uma pasta de trabalho no scratchpad, chamando os scripts pelo caminho completo do repositório):
   1. `python3 scripts/fotos/batch.py <nome> "<busca A>" "<busca B>"`: gera uma prancha `img/<nome>/all.jpg` com as candidatas numeradas. Ver a prancha antes de escolher; descartar fotos com dados pessoais (nomes em cartões, documentos) ou que não mostrem o que o texto diz.
   2. `python3 scripts/fotos/pick.py img/<nome>/q0 <índice> <slug> <arquivo> "<legenda>" >> f.txt`: baixa, redimensiona, remove metadados e imprime o `<Figure>`.
   3. `python3 scripts/fotos/apply.py <slug> f.txt "<título da seção 1>" "<título da seção 2>"`: coloca as 2 fotos depois do primeiro parágrafo de cada seção.
 - O ambiente da nuvem precisa liberar commons.wikimedia.org, upload.wikimedia.org e thumb.wikimedia.org. O Commons limita buscas em paralelo: rode uma de cada vez.
 - `PhotoSlot` (só no post de Boston): sem `src`, o espaço fica oculto e aparece com `?fotos` no endereço. Quando o autor mandar uma foto, prepare-a com `python3 scripts/preparar-foto.py <original> public/fotos/<slug>/<nome>.jpg` e preencha `src`, `alt` e, se quiser, `caption`.
 
-## Tarefas pendentes
+## Postagem automática (2 artigos por dia)
 
-Lote de 40 artigos novos (8 por categoria) concluído em dezembro de 2026: Milhas, Destinos, Cartões, Salas VIP e Dicas. Nenhum artigo pendente.
+Duas tarefas agendadas abrem uma sessão nova cada uma (manhã e noite, horário de Brasília) e publicam 1 artigo por vez. Passo a passo de cada execução:
+
+1. `git pull origin main`. Pegar o primeiro item `- [ ]` de `pautas.md`. Se a fila estiver vazia, criar 10 títulos novos (4 camadas, com decomposição, categorias alternadas, sem repetir assuntos de `src/content/blog/`) e usar o primeiro.
+2. Pesquisar dados atuais na web e escrever o artigo seguindo todo o padrão acima. Conferir o mínimo de 1.500 palavras com `bash scripts/contar-palavras.sh src/content/blog/<slug>.mdx`. Colocar de 2 a 4 links internos para posts que já existem.
+3. Fotos: buscar com `batch.py` (uma busca de cada vez), ver a prancha, escolher 2, baixar com `pick.py` (a primeira com o mesmo nome do `heroImage`) e aplicar com `apply.py`. Se o Commons responder 429, esperar e tentar de novo mais devagar.
+4. `npx astro build`, depois `npx astro preview --port 4321` em segundo plano e `node scripts/auditar-celular.cjs - <slug>`. Só publicar se o build passar e a auditoria der OK.
+5. Mudar o item de `pautas.md` para `- [x]` e movê-lo para "Publicados" com o slug e a data. Commit só do post, das fotos e de `pautas.md`, e push para `main`.
+6. Se algo impedir a publicação (build quebrado, fotos indisponíveis, push recusado), não publicar pela metade: deixar o item sem marcar e explicar o motivo na resposta final.
