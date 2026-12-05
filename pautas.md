@@ -73,3 +73,5 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
   1> CARTÕES 2> DE CRÉDITO COM IOF ZERO 3> PARA COMPRAS 4> NO EXTERIOR
 - [x] **Melhores Salas VIP do Aeroporto do Galeão para Voos Internacionais** (salas-vip) — `salas-vip-aeroporto-galeao-voos-internacionais`, 2026-12-05
   1> SALAS VIP 2> DO AEROPORTO DO GALEÃO 3> PARA VOOS 4> INTERNACIONAIS
+- [x] **Melhores Pontos Turísticos da Flórida para Curtir as Férias na Melhor Época** (destinos) — `pontos-turisticos-florida-ferias-melhor-epoca`, 2026-12-05 (pedido avulso do autor)
+  1> PONTOS TURÍSTICOS 2> DA FLÓRIDA 3> PARA CURTIR AS FÉRIAS 4> NA MELHOR ÉPOCA
