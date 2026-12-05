@@ -6,8 +6,6 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
 
 ## Fila
 
-- [ ] **Melhores Cartões de Crédito com IOF Zero para Compras no Exterior** (cartoes)
-  1> CARTÕES 2> DE CRÉDITO COM IOF ZERO 3> PARA COMPRAS 4> NO EXTERIOR
 - [ ] **Melhores Salas VIP do Aeroporto do Galeão para Voos Internacionais** (salas-vip)
   1> SALAS VIP 2> DO AEROPORTO DO GALEÃO 3> PARA VOOS 4> INTERNACIONAIS
 - [ ] **Roteiro de 3 Dias em Roma para Quem Viaja pela Primeira Vez** (destinos)
@@ -72,3 +70,6 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
   1> ROTEIRO 2> DA DISNEY 3> COM CRIANÇAS 4> PEQUENAS
 
 ## Publicados
+
+- [x] **Melhores Cartões de Crédito com IOF Zero para Compras no Exterior** (cartoes) — `cartoes-credito-iof-zero-compras-exterior`, 2026-12-05
+  1> CARTÕES 2> DE CRÉDITO COM IOF ZERO 3> PARA COMPRAS 4> NO EXTERIOR
