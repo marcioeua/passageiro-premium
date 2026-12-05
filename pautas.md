@@ -6,8 +6,6 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
 
 ## Fila
 
-- [ ] **Roteiro de 3 Dias em Roma para Quem Viaja pela Primeira Vez** (destinos)
-  1> ROTEIRO 2> DE 3 DIAS EM ROMA 3> PARA QUEM VIAJA 4> PELA PRIMEIRA VEZ
 - [ ] **Como Emitir Passagens com Milhas Smiles em Voos da Air France para Paris** (milhas)
   1> PASSAGENS 2> COM MILHAS SMILES 3> EM VOOS DA AIR FRANCE 4> PARA PARIS
 - [ ] **Como Fazer o Check-in Online em Voos Internacionais com Crianças** (dicas)
@@ -75,3 +73,5 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
   1> SALAS VIP 2> DO AEROPORTO DO GALEÃO 3> PARA VOOS 4> INTERNACIONAIS
 - [x] **Melhores Pontos Turísticos da Flórida para Curtir as Férias na Melhor Época** (destinos) — `pontos-turisticos-florida-ferias-melhor-epoca`, 2026-12-05 (pedido avulso do autor)
   1> PONTOS TURÍSTICOS 2> DA FLÓRIDA 3> PARA CURTIR AS FÉRIAS 4> NA MELHOR ÉPOCA
+- [x] **Roteiro de 3 Dias em Roma para Quem Viaja pela Primeira Vez** (destinos) — `roteiro-3-dias-roma-primeira-vez`, 2026-12-05
+  1> ROTEIRO 2> DE 3 DIAS EM ROMA 3> PARA QUEM VIAJA 4> PELA PRIMEIRA VEZ
