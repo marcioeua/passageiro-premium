@@ -11,7 +11,7 @@ const blog = defineCollection({
     heroImage: z.string().optional(),
     category: z.string().default('dicas'),
     tags: z.array(z.string()).default([]),
-    author: z.string().default('Equipe Passageiro Premium'),
+    author: z.string().default('Marcio Andrade'),
     draft: z.boolean().default(false),
   }),
 });
