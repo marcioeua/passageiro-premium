@@ -10,6 +10,7 @@ export const SITE_LANG = 'pt-BR';
 export const ADSENSE_CLIENT = '';
 
 export const NAV_LINKS = [
+  { href: '/', label: 'Início' },
   { href: '/categoria/milhas', label: 'Milhas' },
   { href: '/categoria/destinos', label: 'Destinos' },
   { href: '/categoria/cartoes', label: 'Cartões' },
