@@ -12,14 +12,6 @@ const recent = (await getPosts()).slice(0, 5);
     <SearchForm variant="sidebar" />
   </div>
 
-  <div class="widget about">
-    <h4>Sobre o blog</h4>
-    <p>Aqui você aprende a viajar de executiva, acessar salas VIP e acumular milhas sem gastar uma fortuna.</p>
-    <a href="/sobre" class="btn">Conheça</a>
-  </div>
-
-  <AdSlot slot="" format="rectangle" />
-
   <div class="widget">
     <h4>Posts recentes</h4>
     <ul class="recent">
@@ -32,6 +24,14 @@ const recent = (await getPosts()).slice(0, 5);
         </li>
       ))}
     </ul>
+  </div>
+
+  <AdSlot slot="" format="rectangle" />
+
+  <div class="widget about">
+    <h4>Sobre o blog</h4>
+    <p>Aqui você aprende a viajar de executiva, acessar salas VIP e acumular milhas sem gastar uma fortuna.</p>
+    <a href="/sobre" class="btn">Conheça</a>
   </div>
 
   <div class="widget">
