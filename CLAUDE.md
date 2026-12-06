@@ -51,9 +51,9 @@ Processo de criação em três etapas, uma de cada vez, sem pular nenhuma. Etapa
 - O ambiente da nuvem precisa liberar commons.wikimedia.org, upload.wikimedia.org e thumb.wikimedia.org. O Commons limita buscas em paralelo: rode uma de cada vez.
 - `PhotoSlot` (só no post de Boston): sem `src`, o espaço fica oculto e aparece com `?fotos` no endereço. Quando o autor mandar uma foto, prepare-a com `python3 scripts/preparar-foto.py <original> public/fotos/<slug>/<nome>.jpg` e preencha `src`, `alt` e, se quiser, `caption`.
 
-## Postagem automática (2 artigos por dia)
+## Postagem automática (3 artigos por semana)
 
-Duas tarefas agendadas abrem uma sessão nova cada uma (manhã e noite, horário de Brasília) e publicam 1 artigo por vez. Passo a passo de cada execução:
+Uma tarefa agendada publica 1 artigo às segundas, quartas e sextas, às 7h23 (horário de Brasília). Passo a passo de cada execução:
 
 1. `git pull origin main`. Pegar o primeiro item `- [ ]` de `pautas.md`. Se a fila estiver vazia, criar 10 títulos novos (4 camadas, com decomposição, categorias alternadas, sem repetir assuntos de `src/content/blog/`) e usar o primeiro.
 2. Pesquisar dados atuais na web e escrever o artigo seguindo todo o padrão acima. Conferir o mínimo de 1.500 palavras com `bash scripts/contar-palavras.sh src/content/blog/<slug>.mdx`. Colocar de 2 a 4 links internos para posts que já existem.

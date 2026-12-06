@@ -1,6 +1,6 @@
 # Pautas da postagem automática
 
-A rotina agendada publica 2 artigos por dia. Cada execução pega o **primeiro item sem marcação** (`- [ ]`), escreve o artigo seguindo o `CLAUDE.md`, publica e marca o item como feito (`- [x]`, com o slug e a data).
+A rotina agendada publica 3 artigos por semana (segunda, quarta e sexta). Cada execução pega o **primeiro item sem marcação** (`- [ ]`), escreve o artigo seguindo o `CLAUDE.md`, publica e marca o item como feito (`- [x]`, com o slug e a data).
 
 O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar títulos. Todo título novo precisa seguir a Técnica das 4 Camadas (sem dois pontos) e trazer a decomposição. Quando a lista acabar, a rotina cria 10 títulos novos no mesmo padrão, sem repetir assuntos já publicados, e segue.
 
