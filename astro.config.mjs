@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { fileURLToPath } from 'node:url';
+import { readdirSync, readFileSync } from 'node:fs';
 
 // Gera o índice de busca do Pagefind ao fim de todo `astro build` (inclusive na Vercel)
 const pagefind = () => ({
@@ -24,9 +25,68 @@ const pagefind = () => ({
 const SITE = 'https://www.passageiropremium.com';
 const site = process.env.SITE_URL ?? (process.env.VERCEL ? SITE : 'http://localhost:4321');
 
+
+// Datas dos posts, lidas do frontmatter (updatedDate, se houver, senão pubDate).
+// Usadas no <lastmod> do sitemap e para saber quais posts são novos no aviso ao IndexNow.
+const BLOG_DIR = new URL('./src/content/blog/', import.meta.url);
+const posts = readdirSync(BLOG_DIR)
+  .filter((f) => /\.mdx?$/.test(f))
+  .map((f) => {
+    const fm = readFileSync(new URL(f, BLOG_DIR), 'utf8').split('---')[1] ?? '';
+    const get = (k) => fm.match(new RegExp(`^${k}:\\s*['"]?([^'"\\n]+)`, 'm'))?.[1]?.trim();
+    if (get('draft') === 'true') return null;
+    const date = get('updatedDate') ?? get('pubDate');
+    return date ? { slug: f.replace(/\.mdx?$/, ''), category: get('category') ?? 'dicas', date: new Date(date) } : null;
+  })
+  .filter(Boolean);
+const newest = (list) => (list.length ? new Date(Math.max(...list.map((p) => +p.date))) : undefined);
+const lastmodFor = (pathname) => {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  if (path === '/' || path === '/blog') return newest(posts);
+  const post = path.match(/^\/blog\/([^/]+)$/);
+  if (post) return posts.find((p) => p.slug === post[1])?.date;
+  const cat = path.match(/^\/categoria\/([^/]+)$/);
+  if (cat) return newest(posts.filter((p) => p.category === cat[1]));
+};
+
+// IndexNow: avisa o Bing (e outros buscadores que usam o protocolo) sobre posts novos ou atualizados.
+// Só roda no build de produção da Vercel; envia a página inicial, o /blog e os posts dos últimos 3 dias.
+// A chave fica em public/<chave>.txt. Falhas só geram aviso no log, nunca quebram o build.
+const INDEXNOW_KEY = 'ee6a4aa33434f1630b5f8d3451c13e53';
+const indexnow = () => ({
+  name: 'indexnow',
+  hooks: {
+    'astro:build:done': async ({ logger }) => {
+      if (process.env.VERCEL_ENV !== 'production') return;
+      const since = Date.now() - 3 * 864e5;
+      const urlList = [`${SITE}/`, `${SITE}/blog/`, ...posts.filter((p) => +p.date >= since).map((p) => `${SITE}/blog/${p.slug}/`)];
+      try {
+        const res = await fetch('https://api.indexnow.org/indexnow', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          body: JSON.stringify({ host: new URL(SITE).host, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList }),
+          signal: AbortSignal.timeout(10000),
+        });
+        logger.info(`IndexNow: ${urlList.length} URLs enviadas (HTTP ${res.status})`);
+      } catch (e) {
+        logger.warn(`IndexNow falhou: ${e}`);
+      }
+    },
+  },
+});
+
 export default defineConfig({
   site,
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/busca') }), pagefind()],
+  integrations: [mdx(), sitemap({
+      filter: (page) => !page.includes('/busca'),
+      serialize: (item) => {
+        const lastmod = lastmodFor(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod: lastmod.toISOString() } : item;
+      },
+    }),
+    pagefind(),
+    indexnow(),
+  ],
   // CSS embutido no HTML: a página nunca aparece sem estilo se um arquivo .css separado falhar ao carregar
   build: { inlineStylesheets: 'always' },
 });
