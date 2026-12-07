@@ -6,8 +6,6 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
 
 ## Fila
 
-- [ ] **Como Fazer o Check-in Online em Voos Internacionais com Crianças** (dicas)
-  1> CHECK-IN 2> ONLINE 3> EM VOOS INTERNACIONAIS 4> COM CRIANÇAS
 - [ ] **Como Conseguir um Cartão Mastercard Black sem Comprovar Alta Renda** (cartoes)
   1> CARTÃO 2> MASTERCARD BLACK 3> SEM COMPROVAR 4> ALTA RENDA
 - [ ] **Melhores Salas VIP do Aeroporto de Madri para Conexões na Europa** (salas-vip)
@@ -75,3 +73,5 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
   1> ROTEIRO 2> DE 3 DIAS EM ROMA 3> PARA QUEM VIAJA 4> PELA PRIMEIRA VEZ
 - [x] **Como Emitir Passagens com Milhas Smiles em Voos da Air France para Paris** (milhas) — `passagens-milhas-smiles-air-france-paris`, 2026-12-06
   1> PASSAGENS 2> COM MILHAS SMILES 3> EM VOOS DA AIR FRANCE 4> PARA PARIS
+- [x] **Como Fazer o Check-in Online em Voos Internacionais com Crianças** (dicas) — `check-in-online-voos-internacionais-criancas`, 2026-12-07
+  1> CHECK-IN 2> ONLINE 3> EM VOOS INTERNACIONAIS 4> COM CRIANÇAS
