@@ -3,7 +3,7 @@
 interface Props { variant?: 'header' | 'sidebar'; }
 const { variant = 'header' } = Astro.props;
 ---
-<form action="/busca" method="get" role="search" class:list={['search', variant]}>
+<form action="/busca/" method="get" role="search" class:list={['search', variant]}>
   <label class="sr-only" for={`busca-${variant}`}>Buscar no blog</label>
   <input id={`busca-${variant}`} type="search" name="q" placeholder="Buscar no blog..." autocomplete="off" required />
   <button type="submit" aria-label="Buscar">

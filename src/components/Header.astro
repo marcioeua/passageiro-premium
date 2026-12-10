@@ -20,7 +20,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <nav id="main-nav" class="main-nav" aria-label="Menu principal">
       <ul>
         {NAV_LINKS.map((l) => (
-          <li><a href={l.href} class={path === l.href ? 'active' : ''}>{l.label}</a></li>
+          <li><a href={l.href} class={path === (l.href.replace(/\/$/, '') || '/') ? 'active' : ''}>{l.label}</a></li>
         ))}
       </ul>
       <SearchForm variant="header" />

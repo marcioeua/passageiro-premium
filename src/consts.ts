@@ -11,12 +11,12 @@ export const ADSENSE_CLIENT = '';
 
 export const NAV_LINKS = [
   { href: '/', label: 'Início' },
-  { href: '/categoria/milhas', label: 'Milhas' },
-  { href: '/categoria/destinos', label: 'Destinos' },
-  { href: '/categoria/cartoes', label: 'Cartões' },
-  { href: '/categoria/salas-vip', label: 'Salas VIP' },
-  { href: '/categoria/dicas', label: 'Dicas' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/categoria/milhas/', label: 'Milhas' },
+  { href: '/categoria/destinos/', label: 'Destinos' },
+  { href: '/categoria/cartoes/', label: 'Cartões' },
+  { href: '/categoria/salas-vip/', label: 'Salas VIP' },
+  { href: '/categoria/dicas/', label: 'Dicas' },
+  { href: '/blog/', label: 'Blog' },
 ];
 
 export const CATEGORIES: Record<string, string> = {

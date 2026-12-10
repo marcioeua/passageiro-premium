@@ -16,15 +16,15 @@ const [featured, ...rest] = posts;
       <h1>Viaje Como <span>Premium</span>,<br />Pague Como Econômica.</h1>
       <p>Estratégias de milhas, salas VIP, upgrades e roteiros para você viajar com conforto gastando menos.</p>
       <div class="hero-actions">
-        <a href="/blog" class="btn">Ver artigos</a>
-        <a href="/categoria/milhas" class="btn btn-ghost">Guia de milhas</a>
+        <a href="/blog/" class="btn">Ver artigos</a>
+        <a href="/categoria/milhas/" class="btn btn-ghost">Guia de milhas</a>
       </div>
     </div>
   </section>
 
   <section class="container cat-strip">
     {Object.entries(CATEGORIES).map(([slug, name]) => (
-      <a href={`/categoria/${slug}`} class="cat-pill">{name}</a>
+      <a href={`/categoria/${slug}/`} class="cat-pill">{name}</a>
     ))}
   </section>
 
@@ -33,7 +33,7 @@ const [featured, ...rest] = posts;
       {featured && (
         <>
           <h2 class="section-title">Destaque</h2>
-          <a href={`/blog/${featured.id}`} class="featured">
+          <a href={`/blog/${featured.id}/`} class="featured">
             {featured.data.heroImage && <img src={featured.data.heroImage} alt="" width="1200" height="600" />}
             <div class="f-text">
               <span class="badge">{CATEGORIES[featured.data.category]}</span>
@@ -50,7 +50,7 @@ const [featured, ...rest] = posts;
       <div class="posts-grid">
         {rest.slice(0, 6).map((post) => <PostCard post={post} />)}
       </div>
-      <p class="more"><a href="/blog" class="btn">Todos os artigos →</a></p>
+      <p class="more"><a href="/blog/" class="btn">Todos os artigos →</a></p>
     </div>
     <Sidebar />
   </div>

@@ -20,18 +20,18 @@ const year = new Date().getFullYear();
       <h4>Categorias</h4>
       <ul>
         {Object.entries(CATEGORIES).map(([slug, name]) => (
-          <li><a href={`/categoria/${slug}`}>{name}</a></li>
+          <li><a href={`/categoria/${slug}/`}>{name}</a></li>
         ))}
       </ul>
     </div>
     <div>
       <h4>Institucional</h4>
       <ul>
-        <li><a href="/sobre">Sobre mim</a></li>
-        <li><a href="/contato">Contato</a></li>
-        <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
-        <li><a href="/termos-de-uso">Termos de Uso</a></li>
-        <li><a href="/politica-de-privacidade#cookies" data-cookie-settings>Preferências de cookies</a></li>
+        <li><a href="/sobre/">Sobre mim</a></li>
+        <li><a href="/contato/">Contato</a></li>
+        <li><a href="/politica-de-privacidade/">Política de Privacidade</a></li>
+        <li><a href="/termos-de-uso/">Termos de Uso</a></li>
+        <li><a href="/politica-de-privacidade/#cookies" data-cookie-settings>Preferências de cookies</a></li>
       </ul>
     </div>
   </div>

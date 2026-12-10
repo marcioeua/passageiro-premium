@@ -8,12 +8,12 @@ const { post } = Astro.props;
 const { title, description, pubDate, heroImage, category } = post.data;
 ---
 <article class="card">
-  <a href={`/blog/${post.id}`} class="thumb" aria-hidden="true" tabindex="-1">
+  <a href={`/blog/${post.id}/`} class="thumb" aria-hidden="true" tabindex="-1">
     {heroImage && <img src={heroImage} alt="" loading="lazy" width="600" height="340" />}
   </a>
   <div class="body">
-    <a href={`/categoria/${category}`} class="badge">{CATEGORIES[category] ?? category}</a>
-    <h3><a href={`/blog/${post.id}`}>{title}</a></h3>
+    <a href={`/categoria/${category}/`} class="badge">{CATEGORIES[category] ?? category}</a>
+    <h3><a href={`/blog/${post.id}/`}>{title}</a></h3>
     <p>{description}</p>
     <div class="meta">
       <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>

@@ -33,7 +33,7 @@ const jsonLd = {
 
   <header class="post-hero" data-pagefind-body style={heroImage ? `--bg:url('${heroImage}')` : ''}>
     <div class="container inner">
-      <a href={`/categoria/${category}`} class="badge">{CATEGORIES[category] ?? category}</a>
+      <a href={`/categoria/${category}/`} class="badge">{CATEGORIES[category] ?? category}</a>
       <h1>{title}</h1>
       {heroImage && <meta data-pagefind-meta="image[content]" content={heroImage} />}
       <p class="meta" data-pagefind-ignore>
