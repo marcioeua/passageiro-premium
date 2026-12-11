@@ -6,8 +6,6 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
 
 ## Fila
 
-- [ ] **Melhores Salas VIP do Aeroporto de Madri para Conexões na Europa** (salas-vip)
-  1> SALAS VIP 2> DO AEROPORTO DE MADRI 3> PARA CONEXÕES 4> NA EUROPA
 - [ ] **Melhores Passeios em Lisboa com Crianças no Verão** (destinos)
   1> PASSEIOS 2> EM LISBOA 3> COM CRIANÇAS 4> NO VERÃO
 - [ ] **Como Usar Milhas LATAM Pass em Passagens Executivas para os Estados Unidos** (milhas)
@@ -75,3 +73,5 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
   1> CHECK-IN 2> ONLINE 3> EM VOOS INTERNACIONAIS 4> COM CRIANÇAS
 - [x] **Como Conseguir um Cartão Mastercard Black sem Comprovar Alta Renda** (cartoes) — `cartao-mastercard-black-sem-comprovar-renda`, 2026-12-09
   1> CARTÃO 2> MASTERCARD BLACK 3> SEM COMPROVAR 4> ALTA RENDA
+- [x] **Melhores Salas VIP do Aeroporto de Madri para Conexões na Europa** (salas-vip) — `salas-vip-aeroporto-madri-conexoes-europa`, 2026-12-11
+  1> SALAS VIP 2> DO AEROPORTO DE MADRI 3> PARA CONEXÕES 4> NA EUROPA
