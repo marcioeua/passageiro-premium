@@ -6,8 +6,6 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
 
 ## Fila
 
-- [ ] **Melhores Passeios em Lisboa com Crianças no Verão** (destinos)
-  1> PASSEIOS 2> EM LISBOA 3> COM CRIANÇAS 4> NO VERÃO
 - [ ] **Como Usar Milhas LATAM Pass em Passagens Executivas para os Estados Unidos** (milhas)
   1> MILHAS 2> LATAM PASS 3> EM PASSAGENS EXECUTIVAS 4> PARA OS ESTADOS UNIDOS
 - [ ] **Como Tirar o Passaporte para Bebês com Viagem Marcada** (dicas)
@@ -75,3 +73,5 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
   1> CARTÃO 2> MASTERCARD BLACK 3> SEM COMPROVAR 4> ALTA RENDA
 - [x] **Melhores Salas VIP do Aeroporto de Madri para Conexões na Europa** (salas-vip) — `salas-vip-aeroporto-madri-conexoes-europa`, 2026-12-11
   1> SALAS VIP 2> DO AEROPORTO DE MADRI 3> PARA CONEXÕES 4> NA EUROPA
+- [x] **Melhores Passeios em Lisboa com Crianças no Verão** (destinos) — `passeios-lisboa-criancas-verao`, 2026-12-14
+  1> PASSEIOS 2> EM LISBOA 3> COM CRIANÇAS 4> NO VERÃO
