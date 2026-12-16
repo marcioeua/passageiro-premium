@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar.astro';
 import AdSlot from '../components/AdSlot.astro';
 import PostCard from '../components/PostCard.astro';
 import ShareButtons from '../components/ShareButtons.astro';
+import AuthorBox from '../components/AuthorBox.astro';
 import { CATEGORIES, SITE_TITLE } from '../consts';
 import { formatDate, readingTime, getPosts } from '../utils';
 
@@ -53,6 +54,7 @@ const jsonLd = {
           <div class="tags">{tags.map((t) => <span>#{t}</span>)}</div>
         )}
         <div data-pagefind-ignore><ShareButtons title={title} /></div>
+        <AuthorBox />
       </article>
 
       {related.length > 0 && (

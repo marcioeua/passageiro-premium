@@ -28,3 +28,10 @@ export const CATEGORIES: Record<string, string> = {
 };
 
 export const POSTS_PER_PAGE = 9;
+
+// Autor: foto usada no quadro do fim dos artigos e na página Sobre.
+// Deixe vazio enquanto não houver foto (aparecem as iniciais). Ex.: '/fotos/autor/marcio-andrade.jpg'
+export const AUTHOR_NAME = 'Marcio Andrade';
+export const AUTHOR_PHOTO = '';
+export const AUTHOR_BIO =
+  'Apaixonado por viagens, usa milhas desde 2021 para viajar mais e melhor gastando menos. Criou o Passageiro Premium para compartilhar, com pesquisa em fontes oficiais, as estratégias que aprendeu na prática.';

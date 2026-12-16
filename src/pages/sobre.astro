@@ -1,7 +1,9 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { AUTHOR_NAME, AUTHOR_PHOTO } from '../consts';
 ---
 <PageLayout title="Sobre mim" description="Conheça Marcio Andrade, criador do Passageiro Premium, o blog para quem quer viajar mais e melhor pagando menos com milhas.">
+  {AUTHOR_PHOTO && <img src={AUTHOR_PHOTO} alt={`Foto de ${AUTHOR_NAME}`} width="160" height="160" style="border-radius:50%;object-fit:cover;display:block;margin:0 auto 1.2em" />}
   <p>Olá! Meu nome é <strong>Marcio Andrade</strong> e sou apaixonado por viagens.</p>
   <p>Em 2021, decidi aprender a viajar mais, de forma inteligente e gastando menos. Foi aí que conheci o mundo das <strong>milhas</strong> e me apaixonei por essa estratégia. Mergulhei no assunto, estudei muito, testei na prática e aprendi com cada viagem.</p>
   <p>Como as pessoas me viam viajando com tanta frequência, a pergunta começou a aparecer: "Marcio, você é rico?" (risos). Não sou! O segredo está nas técnicas que aprendi ao longo desses anos. Por isso decidi criar o <strong>Passageiro Premium</strong>: para compartilhar com você tudo o que aprendi.</p>

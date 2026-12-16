@@ -1,0 +1,26 @@
+---
+import { AUTHOR_NAME, AUTHOR_PHOTO, AUTHOR_BIO } from '../consts';
+const initials = AUTHOR_NAME.split(' ').map((p) => p[0]).slice(0, 2).join('');
+---
+<aside class="author-box" data-pagefind-ignore>
+  {AUTHOR_PHOTO
+    ? <img src={AUTHOR_PHOTO} alt={`Foto de ${AUTHOR_NAME}`} width="84" height="84" loading="lazy" />
+    : <span class="avatar" aria-hidden="true">{initials}</span>}
+  <div>
+    <p class="label">Sobre o autor</p>
+    <p class="name">{AUTHOR_NAME}</p>
+    <p class="bio">{AUTHOR_BIO}</p>
+    <a href="/sobre/">Conheça minha história →</a>
+  </div>
+</aside>
+
+<style>
+  .author-box { display: flex; gap: 18px; align-items: flex-start; margin-top: 2em; padding: 20px; border-radius: var(--radius); background: var(--c-bg); border-left: 4px solid var(--c-accent); }
+  .author-box img, .avatar { width: 84px; height: 84px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
+  .avatar { display: grid; place-items: center; background: var(--c-primary); color: var(--c-accent); font-weight: 700; font-size: 1.6rem; }
+  .author-box p { margin: 0; }
+  .label { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: #718096; }
+  .name { font-weight: 700; color: var(--c-primary); font-size: 1.1rem; margin-bottom: .3em !important; }
+  .bio { font-size: .95rem; margin-bottom: .5em !important; }
+  @media (max-width: 480px) { .author-box { flex-direction: column; align-items: center; text-align: center; } }
+</style>

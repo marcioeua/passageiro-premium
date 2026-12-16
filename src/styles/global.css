@@ -124,11 +124,15 @@ img { max-width: 100%; height: auto; display: block; }
 .prose .contains-task-list { list-style: none; padding-left: 0; }
 .prose .task-list-item input { margin: 0 .5em 0 0; accent-color: var(--c-accent); }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: .95rem; }
-/* No celular a tabela rola para o lado em vez de alargar a página */
+/* No celular cada linha da tabela vira um cartão: o título da coluna (data-label) aparece ao lado de cada valor */
 @media (max-width: 700px) {
-  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .prose th, .prose td { min-width: 120px; font-size: .88rem; }
-  .prose th:last-child, .prose td:last-child { min-width: 320px; }
+  .prose table, .prose tbody, .prose tr, .prose td { display: block; width: 100%; }
+  .prose thead { display: none; }
+  .prose tr { border: 1px solid var(--c-border); border-radius: 8px; margin-bottom: .9em; overflow: hidden; }
+  .prose tr td { border: 0; border-bottom: 1px solid var(--c-border); font-size: .92rem; }
+  .prose tr td:last-child { border-bottom: 0; }
+  .prose td[data-label]::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 700; color: var(--c-primary); text-transform: uppercase; letter-spacing: .03em; margin-bottom: .15em; }
+  .prose td:first-child { background: var(--c-bg); font-weight: 600; }
 }
 .prose { overflow-wrap: break-word; }
 .prose th, .prose td { border: 1px solid var(--c-border); padding: .6em .8em; text-align: left; }

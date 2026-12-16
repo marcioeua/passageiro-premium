@@ -75,8 +75,28 @@ const indexnow = () => ({
   },
 });
 
+// Tabelas dos posts: cada célula recebe o título da coluna em data-label,
+// para o CSS empilhar as linhas como cartões no celular (nada fica cortado à direita).
+const rehypeTableLabels = () => (tree) => {
+  const text = (n) => (n.type === 'text' ? n.value : (n.children ?? []).map(text).join('')).trim();
+  const find = (n, tag, out = []) => {
+    if (n.tagName === tag) out.push(n);
+    (n.children ?? []).forEach((c) => find(c, tag, out));
+    return out;
+  };
+  for (const table of find(tree, 'table')) {
+    const heads = find(table, 'th').map(text);
+    for (const tr of find(table, 'tr')) {
+      find(tr, 'td').forEach((td, i) => {
+        if (heads[i]) td.properties = { ...td.properties, dataLabel: heads[i] };
+      });
+    }
+  }
+};
+
 export default defineConfig({
   site,
+  markdown: { rehypePlugins: [rehypeTableLabels] },
   integrations: [mdx(), sitemap({
       filter: (page) => !page.includes('/busca'),
       serialize: (item) => {
