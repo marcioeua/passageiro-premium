@@ -6,12 +6,28 @@ import AdSlot from '../components/AdSlot.astro';
 import PostCard from '../components/PostCard.astro';
 import ShareButtons from '../components/ShareButtons.astro';
 import AuthorBox from '../components/AuthorBox.astro';
+import Figure from '../components/Figure.astro';
 import { CATEGORIES, SITE_TITLE } from '../consts';
 import { formatDate, readingTime, getPosts } from '../utils';
 
 interface Props { post: CollectionEntry<'blog'>; }
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, heroImage, category, author, tags } = post.data;
+
+// Foto de destaque no topo do artigo. Se o texto já tem um <Figure> com a mesma foto,
+// usamos a legenda e o crédito dele e escondemos a cópia de dentro do texto.
+const esc = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+let hero: { alt: string; caption?: string; credit: string; license: string; source: string } | null = null;
+if (heroImage) {
+  const m = post.body?.match(new RegExp(`<Figure\\s+src="${esc(heroImage)}"([^>]*)/>`));
+  if (m) {
+    const attr = (k: string) => m[1].match(new RegExp(`\\b${k}="([^"]*)"`))?.[1];
+    if (attr('credit') && attr('license') && attr('source')) {
+      hero = { alt: attr('alt') ?? title, caption: attr('caption'), credit: attr('credit')!, license: attr('license')!, source: attr('source')! };
+    }
+  }
+}
+const heroUnsplash = !hero && heroImage?.includes('images.unsplash.com');
 
 const related = (await getPosts())
   .filter((p) => p.id !== post.id && p.data.category === category)
@@ -32,7 +48,7 @@ const jsonLd = {
 <BaseLayout title={title} description={description} image={heroImage} type="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <header class="post-hero" data-pagefind-body style={heroImage ? `--bg:url('${heroImage}')` : ''}>
+  <header class="post-hero" data-pagefind-body style={heroImage && !hero && !heroUnsplash ? `--bg:url('${heroImage}')` : ''}>
     <div class="container inner">
       <a href={`/categoria/${category}/`} class="badge">{CATEGORIES[category] ?? category}</a>
       <h1>{title}</h1>
@@ -47,6 +63,18 @@ const jsonLd = {
   <div class="container layout-sidebar">
     <div>
       <article class="post-box prose" data-pagefind-body>
+        {hero && (
+          <>
+            <style set:html={`.prose > figure[data-src="${heroImage}"]{display:none}`} />
+            <div class="post-cover"><Figure src={heroImage!} alt={hero.alt} caption={hero.caption} credit={hero.credit} license={hero.license} source={hero.source} eager /></div>
+          </>
+        )}
+        {heroUnsplash && (
+          <figure class="post-cover unsplash">
+            <img src={heroImage} alt={title} loading="eager" fetchpriority="high" decoding="async" width="1200" height="800" />
+            <figcaption><span>Foto: Unsplash</span></figcaption>
+          </figure>
+        )}
         <AdSlot slot="" />
         <slot />
         <AdSlot slot="" />
@@ -83,6 +111,10 @@ const jsonLd = {
     .post-box { padding: 24px 18px; }
     .post-hero { padding: 56px 0 44px; }
   }
+  .post-cover :global(.figure) { margin-top: 0; }
+  .unsplash { margin: 0 0 2em; }
+  .unsplash img { width: 100%; height: auto; border-radius: var(--radius); }
+  .unsplash figcaption { margin-top: .5em; font-size: .75rem; color: var(--c-muted); text-align: center; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2em; }
   .tags span { background: var(--c-bg); padding: .3em .9em; border-radius: 999px; font-size: .85rem; color: var(--c-muted); }
   .related { margin-top: 48px; }

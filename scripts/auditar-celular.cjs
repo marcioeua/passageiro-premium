@@ -11,7 +11,7 @@ const { chromium, devices } = require('playwright');
     await p.waitForTimeout(600);
     const info = await p.evaluate(() => ({
       sw: document.documentElement.scrollWidth,
-      figs: [...document.querySelectorAll('figure.figure img')].map(i => i.complete && i.naturalWidth > 0).filter(Boolean).length,
+      figs: [...document.querySelectorAll('figure.figure img')].filter(i => !i.closest('.post-cover')).map(i => i.complete && i.naturalWidth > 0).filter(Boolean).length,
       calc: document.querySelectorAll('.calc').length,
       h1: document.querySelector('h1')?.innerText.includes(':'),
     }));

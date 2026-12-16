@@ -7,11 +7,12 @@ interface Props {
   credit: string;   // autor da foto
   license: string;  // por exemplo "CC BY-SA 4.0"
   source: string;   // página da foto no Commons
+  eager?: boolean;  // foto de destaque no topo do artigo: carrega na hora
 }
-const { src, alt, caption, credit, license, source } = Astro.props;
+const { src, alt, caption, credit, license, source, eager = false } = Astro.props;
 ---
-<figure class="figure">
-  <img src={src} alt={alt} loading="lazy" decoding="async" width="1400" height="933" />
+<figure class="figure" data-src={src}>
+  <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" width="1400" height="933" />
   <figcaption>
     {caption ?? alt}
     <span class="credit">Foto: <a href={source} target="_blank" rel="noopener nofollow">{credit}</a>, {license}, via Wikimedia Commons</span>
