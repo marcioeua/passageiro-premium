@@ -6,8 +6,6 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
 
 ## Fila
 
-- [ ] **Vale a Pena o Cartão de Crédito da Smiles para Quem Viaja Pouco** (cartoes)
-  1> CARTÃO 2> DE CRÉDITO DA SMILES 3> PARA QUEM VIAJA 4> POUCO
 - [ ] **Salas VIP do Aeroporto do Panamá para Conexões da Copa Airlines** (salas-vip)
   1> SALAS VIP 2> DO AEROPORTO DO PANAMÁ 3> PARA CONEXÕES 4> DA COPA AIRLINES
 - [ ] **Roteiro de 5 Dias em Londres para Famílias com Crianças** (destinos)
@@ -75,3 +73,5 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
   1> MILHAS 2> LATAM PASS 3> EM PASSAGENS EXECUTIVAS 4> PARA OS ESTADOS UNIDOS
 - [x] **Como Tirar o Passaporte para Bebês com Viagem Marcada** (dicas) — `passaporte-bebe-viagem-marcada`, 2026-12-18
   1> PASSAPORTE 2> PARA BEBÊS 3> COM VIAGEM 4> MARCADA
+- [x] **Vale a Pena o Cartão de Crédito da Smiles para Quem Viaja Pouco** (cartoes) — `cartao-credito-smiles-quem-viaja-pouco`, 2026-12-21
+  1> CARTÃO 2> DE CRÉDITO DA SMILES 3> PARA QUEM VIAJA 4> POUCO
