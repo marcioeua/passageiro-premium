@@ -6,8 +6,6 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
 
 ## Fila
 
-- [ ] **Salas VIP do Aeroporto do Panamá para Conexões da Copa Airlines** (salas-vip)
-  1> SALAS VIP 2> DO AEROPORTO DO PANAMÁ 3> PARA CONEXÕES 4> DA COPA AIRLINES
 - [ ] **Roteiro de 5 Dias em Londres para Famílias com Crianças** (destinos)
   1> ROTEIRO 2> DE 5 DIAS EM LONDRES 3> PARA FAMÍLIAS 4> COM CRIANÇAS
 - [ ] **Como Transferir Pontos da Esfera para a Smiles com Bônus** (milhas)
@@ -75,3 +73,5 @@ O autor pode editar esta lista à vontade: reordenar, apagar ou acrescentar tít
   1> PASSAPORTE 2> PARA BEBÊS 3> COM VIAGEM 4> MARCADA
 - [x] **Vale a Pena o Cartão de Crédito da Smiles para Quem Viaja Pouco** (cartoes) — `cartao-credito-smiles-quem-viaja-pouco`, 2026-12-21
   1> CARTÃO 2> DE CRÉDITO DA SMILES 3> PARA QUEM VIAJA 4> POUCO
+- [x] **Salas VIP do Aeroporto do Panamá para Conexões da Copa Airlines** (salas-vip) — `salas-vip-aeroporto-panama-conexoes-copa`, 2026-12-25
+  1> SALAS VIP 2> DO AEROPORTO DO PANAMÁ 3> PARA CONEXÕES 4> DA COPA AIRLINES
